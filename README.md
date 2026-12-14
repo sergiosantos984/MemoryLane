@@ -3,9 +3,9 @@
 Everything lives in **one GitHub repository**: the website, the album data and the photographs.
 GitHub Pages publishes it for free. There's no other service to sign up for.
 
-Your 21 photos are already included, in three published albums:
-*A Visit with Santa* (8), *Leaves & Laughter* (7) and *The Winter Garden* (6).
-The homepage opens on the family photo in the woods. The whole site is about 79 MB of the 1 GB allowed.
+The 12 best photos are already included, in three published albums:
+*A Visit with Santa* (3), *Leaves & Laughter* (5) and *The Winter Garden* (4).
+Downloads are high-quality 3200 px JPEGs (about 1–3 MB each), and the whole site is about 22 MB.
 
 ```
 index.html        ← the whole website + admin studio
@@ -20,7 +20,7 @@ media/            ← photographs (created automatically when you upload)
 
 1. Create a GitHub account at <https://github.com> if you don't have one.
 2. Click **New repository** and name it, e.g. `memory-lane`. Choose **Public**, because free GitHub Pages needs a public repository.
-3. Click **uploading an existing file**. Unzip `memory-lane.zip`, then drag in **everything inside the `memory-lane` folder** (`index.html`, `data`, `media` and `.nojekyll`) and click **Commit changes**. The upload is about 80 MB, so give it a minute.
+3. Click **uploading an existing file**. Unzip `memory-lane.zip`, then drag in **everything inside the `memory-lane` folder** (`index.html`, `data`, `media` and `.nojekyll`) and click **Commit changes**. The upload is about 22 MB.
    - `.nojekyll` is a hidden file on Mac. Press `Cmd + Shift + .` in Finder to see it. If it's missing, don't worry: the studio adds it the first time you save.
 4. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, then branch **main**, folder **/ (root)**, then **Save**.
 5. After about a minute your site is live at `https://YOUR-USERNAME.github.io/memory-lane/`.
