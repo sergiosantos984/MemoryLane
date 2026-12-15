@@ -14,9 +14,48 @@ media/            ← photographs (created automatically when you upload)
 .nojekyll         ← tells GitHub Pages to publish files as they are
 ```
 
+**Already have the site on GitHub?** To update to the new Christmas design, replace only `index.html` in your repository (GitHub → `index.html` → ✏️ / Upload files). Your photos and albums stay as they are.
+
+## 1. What’s on the site — a 3D Christmas film
+
+The homepage is a **real-time 3D world** (built with Three.js / WebGL). **Scrolling plays the film.** Scrolling back up plays it backwards.
+
+| Scroll | Scene |
+|---|---|
+| **01 The departure** | The North Pole at night. Elves carry presents from Santa’s Workshop to the sleigh. Santa walks over and climbs in, the reindeer start to run, and the sleigh takes off. |
+| **02 The journey** | The camera follows behind and beside the sleigh over snowy hills and mountains, with snow falling, stars and a moon. Santa leans into the turns. |
+| **03 The village** | The sleigh comes down over a village: houses with glowing windows and fairy lights, streetlights, a giant decorated tree, elves walking, waving and climbing a ladder. |
+| **04 Gift delivery** | Santa stops above a rooftop. An elf on the roof takes the present from the sleigh and carries it to the chimney. The present starts to glow. |
+| **05 The magical reveal** | The lid opens, a golden burst of sparkles comes out, and one of your photographs rises out of the present in a gold frame. The camera flies into it. |
+| **06 The memories** | The photo becomes the full-screen opening of the gallery section: “The memories”, then the album stacks, favourites and the footer. |
+
+- A **“Skip to the photos”** button is always visible. One click goes straight to the albums.
+- A thin progress bar runs along the bottom, and each scene has a short caption.
+- The photo inside the present is the **featured photo** chosen in the Studio (Settings → “Use on homepage”). A portrait photo works best. The big title and the line under it come from Studio settings too.
+- **All characters are original 3D models made in code**: Santa, the sleigh, five reindeer (one with a glowing red nose), elves, the workshop, houses, trees and mountains. No outside images or copyrighted characters are used. Licensed 3D models (.glb) can replace them later if you buy some.
+- Album pages, the gallery page (`/#/gallery`), favourites, downloads and the Studio work as before.
+
+## External dependencies
+
+| What | Where it loads from | Used for |
+|---|---|---|
+| Three.js 0.170.0 (about 170 KB gzipped) | cdn.jsdelivr.net | The 3D film (homepage only) |
+| Cormorant Garamond + Inter fonts | fonts.googleapis.com | Typography |
+| client-zip 2.6.0 | cdn.jsdelivr.net | ZIP downloads (loaded only when someone downloads) |
+| GitHub REST API | api.github.com | Studio saving (admin only) |
+
+## Performance & accessibility
+
+- The world is built from shared, repeated shapes (instancing), so the whole village draws in a few batches.
+- Computers get anti-aliasing and a soft glow effect (bloom). Phones get a lighter version with fewer houses, trees and snowflakes, no bloom and a lower resolution.
+- **Automatic safety net:** if a device can’t keep a smooth frame rate, the film switches off the glow and then lowers the resolution by itself.
+- The film stops drawing when it is off-screen or the tab is hidden.
+- **Reduced motion** (system setting), or a browser without WebGL, gets a calm still version: the illustrated village, then the memories and albums. Nothing is lost.
+- The gallery is never delayed: “Skip to the photos” works straight away, even while the 3D world is still loading.
+
 ---
 
-## 1. Put the site on GitHub (≈5 min)
+## 2. Put the site on GitHub (≈5 min)
 
 1. Create a GitHub account at <https://github.com> if you don't have one.
 2. Click **New repository** and name it, e.g. `memory-lane`. Choose **Public**, because free GitHub Pages needs a public repository.
@@ -25,7 +64,7 @@ media/            ← photographs (created automatically when you upload)
 4. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, then branch **main**, folder **/ (root)**, then **Save**.
 5. After about a minute your site is live at `https://YOUR-USERNAME.github.io/memory-lane/`.
 
-## 2. Open the studio
+## 3. Open the studio
 
 Go to `https://YOUR-USERNAME.github.io/memory-lane/#/admin` and type the code **122026**.
 
@@ -40,7 +79,7 @@ Go to `https://YOUR-USERNAME.github.io/memory-lane/#/admin` and type the code **
 The key is saved only in that browser. After that, you only ever type the code.
 When the key expires, the studio asks for a new one.
 
-## 3. Daily use
+## 4. Daily use
 
 - **Albums → New album**: add a title, description, date and visibility (Listed, or Unlisted for link-only). Switch on **Published** when it's ready.
 - **Upload**: pick an album and drop in your photos.
@@ -53,7 +92,7 @@ When the key expires, the studio asks for a new one.
 
 **Changes appear on the public site about a minute after saving**, because GitHub Pages has to republish. The studio itself shows them straight away.
 
-## 4. Limits to know
+## 5. Limits to know
 
 | Limit | What it means |
 |---|---|
@@ -66,16 +105,17 @@ When the key expires, the studio asks for a new one.
 | **HEIC (iPhone) files** | Not accepted. Export as JPEG first. |
 | **ZIP downloads** | Chrome and Edge on desktop save directly to disk, so any size works. Safari, Firefox and phones download large selections in parts of about 200–480 MB. |
 
-## 5. Custom domain (optional)
+## 6. Custom domain (optional)
 
 To use something like `memorylane.pt`:
 1. In **Settings → Pages → Custom domain**, enter it and follow GitHub's DNS instructions.
 2. Open `index.html` and fill in `GITHUB_OWNER` and `GITHUB_REPO` in the CONFIG block at the top of the script. On a custom domain the studio can't work these out from the address.
 
-## 6. What was tested
+## 7. What was tested
 
 The site and studio were run in a real browser against a stand-in for GitHub's API and Pages.
 
+- **The 3D film:** rendered and checked at every scene on a 1280 px screen and a 390 px phone. Also checked: scrolling backwards (the film rewinds correctly), the skip button, the photo rising from the present, the Studio headline appearing in the film, and the fallbacks for reduced motion and no WebGL. No errors and no sideways scrolling at 375–1920 px.
 - **Public site:** works at 375–1920 px with no sideways scrolling and photos never cropped. Tested:
   - gallery, albums, full-screen viewer (keys and swipe);
   - favourites, single and ZIP downloads (valid ZIPs);
