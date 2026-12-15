@@ -1024,6 +1024,59 @@ body.admin-mode .overall .bar i{background:var(--gold)}
 .memories .stacks{padding-top:clamp(40px,5vw,70px)}
 .f-sub{margin:8px 0 0;font-size:13px;letter-spacing:.12em;color:rgba(255,249,239,.75);text-shadow:0 1px 10px rgba(0,0,0,.8)}
 
+/* ==========================================================================
+   THE FEED — every photograph, one after another
+   ========================================================================== */
+.feed-wrap{position:relative;padding-top:clamp(60px,8vw,110px);padding-bottom:clamp(50px,6vw,90px)}
+.feed-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-right:70px}
+.feed-head h3{margin:10px 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,70px);line-height:1;color:var(--charcoal)}
+.feed-head h3 em{font-style:italic;color:var(--red)}
+.feed-actions{display:flex;gap:10px;flex-wrap:wrap}
+.feed-peek{position:absolute;right:var(--pad);top:clamp(34px,5vw,64px);width:52px;height:80px;pointer-events:none}
+.feed-peek svg{width:100%;height:100%;animation:peekSway 4s var(--ease-io) infinite;transform-origin:50% 100%}
+@keyframes peekSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:clamp(26px,4vw,46px)}
+@media (min-width:760px){.feed{gap:10px}}
+@media (min-width:1100px){.feed{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.ft{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#EDE4D6;border-radius:2px;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .7s var(--ease) var(--d,0ms),transform .8s var(--ease) var(--d,0ms);content-visibility:auto;contain-intrinsic-size:auto 320px}
+.ft.shown{opacity:1;transform:none}
+.ft img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s var(--ease),transform 1.2s var(--ease)}
+.ft.loaded img{opacity:1}
+.ft.gone img{opacity:0}
+.ft::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--gold);transition:box-shadow .35s var(--ease);pointer-events:none;z-index:2}
+@media (hover:hover){.ft:hover img{transform:scale(1.045)}.ft:hover::after{box-shadow:inset 0 0 0 2px var(--gold)}}
+.ft .open{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;border:0;cursor:zoom-in;z-index:1}
+.ft .open:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+.ft .fv{position:absolute;right:8px;bottom:8px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:0;background:rgba(4,16,28,.5);color:#fff;opacity:0;transition:opacity .25s,transform .25s,background .25s;cursor:pointer}
+.ft .fv svg{fill:none}
+.ft:hover .fv,.ft .fv:focus-visible,.ft.is-fav .fv{opacity:1}
+.ft.is-fav .fv{color:var(--red);background:rgba(255,249,239,.94)}
+.ft.is-fav .fv svg{fill:currentColor}
+@media (hover:none){.ft .fv{width:26px;height:26px;right:5px;bottom:5px}.ft:not(.is-fav) .fv{pointer-events:none}}
+.ft.skeleton{opacity:1;transform:none}
+.feed-more{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 0 6px;color:var(--muted);font-size:13px;letter-spacing:.06em}
+.fm-elf{position:relative;width:46px;height:71px}
+.fm-elf svg{width:100%;height:100%;animation:fmHop .5s var(--ease-io) infinite alternate}
+.fm-elf .arm-l{transform:rotate(180deg);transform-origin:11.7px 46px}.fm-elf .arm-r{transform:rotate(180deg);transform-origin:48.3px 46px}
+.fm-card{position:absolute;left:50%;top:-24px;width:40px;height:30px;margin-left:-20px;background:linear-gradient(135deg,#C92B36,#D8B66C);box-shadow:0 0 0 3px #FFF9EF,0 6px 14px rgba(0,0,0,.2);animation:fmHop .5s var(--ease-io) infinite alternate}
+@keyframes fmHop{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+
+/* ---------- lightbox: the elf swap ---------- */
+.lb-swap{position:absolute;inset:0;z-index:2;pointer-events:none}
+.lb-card{position:absolute;left:0;top:0;transform-origin:center;will-change:transform}
+.lb-card img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover;background:#1b1b1a;border-radius:2px}
+.lb-elf{position:absolute;left:50%;top:calc(100% - 37px);width:86px;height:132px;margin-left:-43px;z-index:0}
+.lb-elf svg{width:100%;height:100%;animation:lbBob .24s var(--ease-io) infinite alternate}
+.lb-elf .arm-l{transform:rotate(180deg);transform-origin:11.7px 46px}
+.lb-elf .arm-r{transform:rotate(180deg);transform-origin:48.3px 46px}
+.lb-elf .leg-l{transform-origin:25px 64px;animation:lbLeg .24s ease-in-out infinite alternate}
+.lb-elf .leg-r{transform-origin:35px 64px;animation:lbLeg .24s ease-in-out infinite alternate-reverse}
+.lb-elf.run-l{rotate:-6deg}.lb-elf.run-r{rotate:6deg}
+@keyframes lbBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes lbLeg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@media (max-width:760px){.lb-elf{width:70px;height:107px;margin-left:-35px;top:calc(100% - 30px)}.feed-head{padding-right:56px}.feed-peek{width:40px;height:62px}}
+.panel>.hint{font-size:13px;line-height:1.5;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -1348,6 +1401,14 @@ const Data = {
     const m = await this.manifest();
     return m.albums.filter((a) => a.published && a.visibility !== 'unlisted').sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0) || String(b.created_at).localeCompare(String(a.created_at))).map((a) => this.decorate(m, a));
   },
+  async feed() {
+    const m = await this.manifest(); const albums = await this.albums();
+    const ord = new Map(albums.map((a, i) => [a.id, i])); const t = new Map(albums.map((a) => [a.id, a.title]));
+    const day = (p) => String(p.created_at || '').slice(0, 10);
+    return m.photos.filter((p) => ord.has(p.album_id))
+      .sort((a, b) => day(b).localeCompare(day(a)) || ord.get(a.album_id) - ord.get(b.album_id) || (a.display_order ?? 0) - (b.display_order ?? 0))
+      .map((p) => ({ ...p, album_title: t.get(p.album_id) }));
+  },
   async settings() { return (await this.manifest()).settings; },
   async album(slug) {
     const m = await this.manifest();
@@ -1640,6 +1701,56 @@ const Gallery = (() => {
   };
 })();
 
+
+/* =========================================================================
+   THE FEED — every photograph, one after another (clean square-ish grid)
+   Renders in batches as you scroll, so it stays fast with thousands of photos.
+   ========================================================================= */
+const Feed = (() => {
+  const BATCH = 36;
+  function html(total) {
+    return `<div class="feed-head"><div><span class="eyebrow">${plural(total, 'photograph', 'photographs')}</span><h3>Every <em>moment,</em> one after another.</h3></div>
+      <div class="feed-actions"><a class="btn btn-line" href="/favourites" data-link>${icon('heart', 'sm')} My favourites</a>${total ? `<button class="btn btn-red" type="button" id="feedDl">${icon('download', 'sm')} Download all</button>` : ''}</div></div>
+      <div class="feed" id="feed" aria-label="All photographs"></div>
+      <div class="feed-more" id="feedMore" hidden><div class="fm-elf">${elfSVG(1)}<span class="fm-card"></span></div><span>The elves are bringing more memories…</span></div>
+      ${total ? '' : `<div class="state"><div class="glyph">${icon('image')}</div><h3>The photographs are on their way</h3><p>Santa is still wrapping them. Please come back a little later.</p></div>`}`;
+  }
+  function mount(root, photos) {
+    const el = $('#feed', root); if (!el) return null;
+    const more = $('#feedMore', root); const tiles = new Map(); const byId = new Map(photos.map((p) => [p.id, p])); let shown = 0;
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); en.target.classList.add('shown'); } }), { rootMargin: '0px 0px -6% 0px' });
+    const render = (upto) => {
+      upto = Math.min(photos.length, upto); if (upto <= shown) return;
+      const frag = document.createDocumentFragment();
+      for (let k = shown; k < upto; k++) {
+        const p = photos[k]; const t = document.createElement('figure'); t.className = 'ft' + (Fav.has(p.id) ? ' is-fav' : ''); t.dataset.id = p.id; t.style.setProperty('--d', `${(k % 4) * 60}ms`);
+        const title = titleOf(p);
+        t.innerHTML = `<img alt="${esc(p.description || title)}" src="${esc(Media.url(p.thumbnail_path))}" loading="lazy" decoding="async" draggable="false"><button class="open" type="button" aria-label="Open ${esc(title)}"></button><button class="fv" type="button" aria-label="Favourite ${esc(title)}" aria-pressed="${Fav.has(p.id)}">${icon('heart', 'sm')}</button>`;
+        const im = t.querySelector('img'); im.onload = () => t.classList.add('loaded'); im.onerror = () => t.classList.add('loaded', 'gone');
+        tiles.set(p.id, t); frag.append(t); io.observe(t);
+      }
+      el.append(frag); shown = upto; more.hidden = shown >= photos.length;
+      if (reduceMotion()) tiles.forEach((t) => t.classList.add('shown'));
+    };
+    render(BATCH);
+    const sio = new IntersectionObserver((ents) => { if (ents[0].isIntersecting) render(shown + BATCH); }, { rootMargin: '1400px 0px' }); sio.observe(more);
+    const adapter = {
+      rectOf(id) { const t = tiles.get(id); const p = byId.get(id); if (!t || !p) return null; const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return null; const s = Math.max(r.width / p.width, r.height / p.height); const w = p.width * s, h = p.height * s; return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h }; },
+      srcOf(id) { const im = tiles.get(id)?.querySelector('img'); return im?.complete && im.naturalWidth ? im.currentSrc : null; },
+    };
+    const onClose = (p) => { const k = photos.findIndex((x) => x.id === p.id); if (k < 0) return; if (k >= shown) render(k + 1 + BATCH); const t = tiles.get(p.id); const r = t?.getBoundingClientRect(); if (t && r && (r.bottom < 0 || r.top > innerHeight)) { t.scrollIntoView({ block: 'center' }); t.classList.add('shown'); } };
+    el.addEventListener('click', (e) => {
+      const t = e.target.closest('.ft'); if (!t) return; const id = t.dataset.id; const p = byId.get(id);
+      if (e.target.closest('.fv')) { const b = e.target.closest('.fv'); const on = Fav.toggle(p, null); Fav.updateBadges(true); b.classList.remove('heart-pop'); void b.offsetWidth; b.classList.add('heart-pop'); if (on) celebrateAt(b); toast(on ? 'Added to favourites' : 'Removed from favourites', { ico: 'heart', ms: 1800 }); return; }
+      if (e.target.closest('.open')) { LB.onNeedMore = null; LB.open(photos, photos.indexOf(p), { gallery: adapter, total: photos.length, onClose }); }
+    });
+    const unsub = Fav.on(() => { if (!document.body.contains(el)) { unsub(); return; } tiles.forEach((t, id) => { const on = Fav.has(id); t.classList.toggle('is-fav', on); t.querySelector('.fv')?.setAttribute('aria-pressed', on); }); });
+    $('#feedDl', root)?.addEventListener('click', async (e) => { const b = e.currentTarget; b.disabled = true; try { await Downloads.zip(photos, 'memory-lane-photos', { type: 'all_zip' }); } catch (er) { toast(friendly(er, 'The download could not be prepared.'), { error: true }); } finally { b.disabled = false; } });
+    return { adapter };
+  }
+  return { html, mount };
+})();
+
 /* =========================================================================
    VIEWS
    ========================================================================= */
@@ -1688,44 +1799,30 @@ function errorState(msg, retry = true) {
 
 async function viewHome(ctx) {
   setTitle('');
-  let albums = [], photos = [], m;
-  try { albums = await Data.albums(); m = await Data.manifest(); const ok = new Set(albums.map((a) => a.id)); const t = new Map(albums.map((a) => [a.id, a.title])); photos = m.photos.filter((p) => ok.has(p.album_id)).map((p) => ({ ...p, album_title: t.get(p.album_id) })); }
+  let photos = [];
+  try { photos = await Data.feed(); }
   catch (e) { if (!ctx.alive()) return; app.innerHTML = `<div class="view">${Village.render()}<section class="chapter">${errorState(friendly(e))}</section></div>`; Village.mount(app); return; }
   if (!ctx.alive()) return;
   const settings = await Data.settings().catch(() => ({}));
   const featured = photos.find((p) => p.id === settings.hero_photo_id && p.width <= p.height * 1.1) || pickFeatured(photos)[0] || photos[0] || null;
   const still = () => {
-    app.innerHTML = `<div class="view">${Village.render(settings)}${memoriesHTML(albums, m, featured)}${footer()}</div>`;
-    Village.mount(app); afterMemories();
+    app.innerHTML = `<div class="view">${Village.render(settings)}${memoriesHTML(photos, featured)}${footer()}</div>`;
+    Village.mount(app); afterMemories(photos);
   };
   if (reduceMotion() || !Film.supported()) { still(); return; }
-  app.innerHTML = `<div class="view">${Film.render(featured, settings)}${memoriesHTML(albums, m, featured)}${footer()}</div>`;
-  afterMemories();
+  app.innerHTML = `<div class="view">${Film.render(featured, settings)}${memoriesHTML(photos, featured)}${footer()}</div>`;
+  afterMemories(photos);
   Film.mount(app, { featured, onFail: () => { if (ctx.alive()) still(); } });
-  fixStaticLinks();
 }
-function memoriesHTML(albums, m, featured) {
+function memoriesHTML(photos, featured) {
   return `<section class="memories" id="memories" aria-labelledby="memTitle">
-    ${featured ? `<div class="m-banner"><img alt="${esc(featured.description || titleOf(featured))}" src="${esc(Media.url(featured.preview_path))}"><div class="t"><span class="n">06</span><h2 id="memTitle">The memories</h2><p>Santa’s journey ends here, and the real Christmas photographs take centre stage. Explore them, keep your favourites and download them in full quality.</p><a class="btn btn-red btn-big magnetic" href="#memAlbums" data-scroll-to="memAlbums">Explore the albums</a></div></div>` : ''}
-    <div class="wrap stacks-wrap" id="memAlbums">
-      <div class="stacks-head"><div><span class="eyebrow">${plural(albums.length, 'album', 'albums')} · ${plural(albums.reduce((n, a) => n + Number(a.photo_count || 0), 0), 'photograph', 'photographs')}</span><h3>Choose a <em>memory.</em></h3></div><a class="btn btn-line" href="/favourites" data-link>${icon('heart', 'sm')} My favourites</a></div>
-      ${albums.length ? stacksHTML(albums, m) : albumsBlock([])}
-    </div>
+    ${featured ? `<div class="m-banner"><img alt="${esc(featured.description || titleOf(featured))}" src="${esc(Media.url(featured.preview_path))}"><div class="t"><span class="n">06</span><h2 id="memTitle">The memories</h2><p>Santa’s journey ends here, and the real Christmas photographs take centre stage. Open any of them, keep your favourites and download them in full quality.</p><a class="btn btn-red btn-big magnetic" href="#memFeed" data-scroll-to="memFeed">See the photographs</a></div></div>` : ''}
+    <div class="wrap feed-wrap" id="memFeed"><span class="feed-peek elf" aria-hidden="true">${elfSVG(0)}</span>${Feed.html(photos.length)}</div>
   </section>`;
 }
-function stacksHTML(albums, m) {
-  return `<div class="stacks">${albums.map((a, i) => {
-    const ph = Data.photosOf(m, a.id); const cover = a.cover_key; const others = ph.filter((p) => p.thumbnail_path !== cover).slice(0, 2);
-    return `<a class="stack rv" href="/album/${esc(a.slug)}" data-link aria-label="Open album ${esc(a.title)}" style="transition-delay:${(i % 3) * 90}ms">
-      <div class="deck">${others[1] ? `<div class="card c3"><img alt="" src="${esc(Media.url(others[1].thumbnail_path))}" loading="lazy"></div>` : ''}${others[0] ? `<div class="card c2"><img alt="" src="${esc(Media.url(others[0].thumbnail_path))}" loading="lazy"></div>` : ''}
-        <div class="card c1">${cover ? `<img alt="" src="${esc(Media.url(cover))}" loading="lazy">` : ''}<span class="frost"></span></div>
-        <span class="num">${String(i + 1).padStart(2, '0')}</span>
-        <div class="glass"><b>${esc(a.title)}</b><small><span>${plural(a.photo_count, 'photograph', 'photographs')}</span><span>${esc(fmtDate(a.event_date || a.created_at))}</span></small>${a.description ? `<p>${esc(a.description)}</p>` : ''}</div>
-      </div></a>`; }).join('')}</div>`;
-}
-function afterMemories() {
+function afterMemories(photos) {
   $$('[data-scroll-to]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(b.dataset.scrollTo)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); }));
-  tiltStacks($$('.stack')); observeReveals(); fixStaticLinks();
+  Feed.mount(app, photos); observeReveals(); fixStaticLinks();
 }
 function pickFeatured(photos, heroId) {
   const land = photos.filter((p) => p.width > p.height), port = photos.filter((p) => p.width <= p.height);
@@ -1746,24 +1843,14 @@ function nightHeader({ eyebrow, title, desc = '', back = '', extra = '', id = ''
 }
 
 async function viewGallery(ctx) {
-  setTitle('Gallery');
-  app.innerHTML = `<div class="view">${nightHeader({ eyebrow: 'The collections', title: 'The <em class="gold-text">Gallery</em>', desc: 'Every album, wrapped and waiting. Hover to fan the photographs, click to step inside.' })}
-    <section><div class="wrap" id="galAlbums"><div class="stacks">${[0, 1, 2].map(() => '<div class="stack"><div class="deck skeleton" style="border-radius:10px"></div></div>').join('')}</div></div></section>${footer()}</div>`;
+  setTitle('Photographs');
+  app.innerHTML = `<div class="view">${nightHeader({ eyebrow: 'The memories', title: 'Every <em class="gold-text">moment</em>', desc: 'All the photographs, one after another. Tap any of them, and an elf will bring you the next.' })}
+    <section class="memories"><div class="wrap feed-wrap" id="galFeed"><div class="feed">${Array.from({ length: 9 }, () => '<figure class="ft shown skeleton"></figure>').join('')}</div></div></section>${footer()}</div>`;
   Snow.attach($('.page-night'), 0.6, { stars: true });
   try {
-    const albums = await Data.albums(); const m = await Data.manifest();
-    if (!ctx.alive()) return;
-    if (!albums.length) { $('#galAlbums').innerHTML = albumsBlock([]); return; }
-    $('#galAlbums').innerHTML = `<div class="stacks">${albums.map((a, i) => {
-      const ph = Data.photosOf(m, a.id); const cover = a.cover_key; const others = ph.filter((p) => p.thumbnail_path !== cover).slice(0, 2);
-      return `<a class="stack rv" href="/album/${esc(a.slug)}" data-link aria-label="Open album ${esc(a.title)}" style="transition-delay:${(i % 3) * 90}ms">
-        <div class="deck">${others[1] ? `<div class="card c3"><img alt="" src="${esc(Media.url(others[1].thumbnail_path))}" loading="lazy"></div>` : ''}${others[0] ? `<div class="card c2"><img alt="" src="${esc(Media.url(others[0].thumbnail_path))}" loading="lazy"></div>` : ''}
-          <div class="card c1">${cover ? `<img alt="" src="${esc(Media.url(cover))}">` : ''}<span class="frost"></span></div>
-          <span class="num">${String(i + 1).padStart(2, '0')}</span>
-          <div class="glass"><b>${esc(a.title)}</b><small><span>${plural(a.photo_count, 'photograph', 'photographs')}</span><span>${esc(fmtDate(a.event_date || a.created_at))}</span></small>${a.description ? `<p>${esc(a.description)}</p>` : ''}</div>
-        </div></a>`; }).join('')}</div>`;
-    tiltStacks($$('.stack')); observeReveals(); fixStaticLinks();
-  } catch (e) { if (ctx.alive()) $('#galAlbums').innerHTML = errorState(friendly(e)); }
+    const photos = await Data.feed(); if (!ctx.alive()) return;
+    $('#galFeed').innerHTML = Feed.html(photos.length); Feed.mount(app, photos); fixStaticLinks();
+  } catch (e) { if (ctx.alive()) $('#galFeed').innerHTML = errorState(friendly(e)); }
 }
 function tiltStacks(stacks) {
   if (reduceMotion()) return;
@@ -1776,7 +1863,7 @@ function tiltStacks(stacks) {
 
 async function viewAlbum(ctx, slug) {
   app.innerHTML = `<div class="view"><section class="album-hero page-night night"><div class="wrap">
-    <a class="back" href="/gallery" data-link>${icon('arrow-left', 'sm')} All albums</a>
+    <a class="back" href="/gallery" data-link>${icon('arrow-left', 'sm')} All photographs</a>
     <div class="skeleton" style="height:clamp(48px,7vw,110px);width:min(640px,80%);margin-top:26px"></div>
     <div class="skeleton sk-line" style="width:min(420px,60%);margin-top:28px"></div></div></section>
     <div class="wrap"><div class="albums few">${[0, 1].map(() => '<div class="album-frame skeleton" style="aspect-ratio:3/2"></div>').join('')}</div></div></div>`;
@@ -1786,7 +1873,7 @@ async function viewAlbum(ctx, slug) {
   if (!album) return viewNotFound('This album doesn’t exist or is no longer available.');
   setTitle(album.title);
   const head = nightHeader({ eyebrow: 'Album', title: esc(album.title), desc: album.description ? esc(album.description) : '',
-    back: `<a class="back" href="/gallery" data-link>${icon('arrow-left', 'sm')} All albums</a>`,
+    back: `<a class="back" href="/gallery" data-link>${icon('arrow-left', 'sm')} All photographs</a>`,
     extra: `<div class="row" style="margin-top:22px"><div class="facts"><span>${plural(album.photo_count, 'photograph', 'photographs')}</span><span>${esc(fmtDate(album.event_date || album.created_at, { day: 'numeric', month: 'long', year: 'numeric' }))}</span>${!album.published ? '<span class="pill off">Draft — only you can see this</span>' : ''}</div><div class="album-actions" id="albumActions"></div></div>` }).replace('</div></section>', `</div><div class="waving-elf elf waving" aria-hidden="true">${elfSVG(0)}</div></section>`);
   app.innerHTML = `<div class="view">${head}
     <section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap">
@@ -1814,7 +1901,7 @@ async function viewAlbum(ctx, slug) {
       if (!ctx.alive()) return;
       from += rows.length; if (rows.length < CONFIG.PAGE_SIZE) done = true;
       g.append(rows);
-      if (from === 0) $('#albumEmpty').innerHTML = `<div class="state"><div class="glyph">${icon('image')}</div><h3>This album is still being curated</h3><p>The photographs haven’t been added yet. Please come back a little later.</p><a class="btn btn-line" href="/gallery" data-link>Browse other albums</a></div>`;
+      if (from === 0) $('#albumEmpty').innerHTML = `<div class="state"><div class="glyph">${icon('image')}</div><h3>This album is still being curated</h3><p>The photographs haven’t been added yet. Please come back a little later.</p><a class="btn btn-line" href="/gallery" data-link>See all photographs</a></div>`;
       fixStaticLinks();
     } catch (e) { toast(friendly(e), { error: true }); done = true; }
     finally { loading = false; $('#loadMore').hidden = true; }
@@ -1854,7 +1941,7 @@ async function viewFavourites(ctx) {
   $('#favClear').addEventListener('click', async () => { if (await confirmBox({ title: 'Clear all favourites?', text: 'This removes every photograph from your selection on this device. The photographs themselves aren’t affected.', ok: 'Clear favourites', danger: true })) { Fav.clear(); wrap.innerHTML = favEmpty(); fixStaticLinks(); } });
   $('#favPrune')?.addEventListener('click', () => { unavailable.forEach((f) => Fav.remove(f.id)); $('#favPrune').closest('p').remove(); });
 }
-const favEmpty = () => `<div class="state"><div class="glyph">${icon('heart')}</div><h3>Nothing saved yet</h3><p>Tap the heart on any photograph to keep it here. When you’re ready, download your whole selection at once — in full original quality.</p><a class="btn btn-dark" href="/gallery" data-link>Explore the albums</a></div>`;
+const favEmpty = () => `<div class="state"><div class="glyph">${icon('heart')}</div><h3>Nothing saved yet</h3><p>Tap the heart on any photograph to keep it here. When you’re ready, download your whole selection at once — in full original quality.</p><a class="btn btn-dark" href="/gallery" data-link>See the photographs</a></div>`;
 
 function viewNotFound(msg) {
   setTitle('Not found');
@@ -1869,6 +1956,34 @@ const LB = (() => {
   let list = [], i = 0, opts = {}, open = false, prevFocus = null, cur = null, idleT = null, pushed = false, loadToken = 0;
   const ui = { count: $('#lbCount'), fav: $('#lbFav'), dl: $('#lbDl'), info: $('#lbInfo'), close: $('#lbClose'), prev: $('#lbPrev'), next: $('#lbNext'), bottom: $('#lbBottom'), title: $('#lbTitle'), sub: $('#lbSub') };
   let showInfo = false;
+  /* An elf carries the current photo away and another brings the next one in. */
+  let swapping = null, dragDx = 0;
+  function endSwap() { if (!swapping) return; const sw = swapping; swapping = null; sw.anims.forEach((x) => x.cancel()); sw.layer.remove(); sw.done(); }
+  function elfSwap(dir, oldSrc, oldR, newSrc, newR, done) {
+    const W = innerWidth, H = innerHeight;
+    const cardOf = (r) => { const s = Math.min(0.42, (W * (W < 760 ? 0.5 : 0.4)) / r.w, (H * 0.38) / r.h); return { s, w: r.w * s, h: r.h * s }; };
+    const layer = document.createElement('div'); layer.className = 'lb-swap'; stage.append(layer);
+    const mk = (src, r, v) => { const c = cardOf(r); const d = document.createElement('div'); d.className = 'lb-card'; d.style.width = `${c.w}px`; d.style.height = `${c.h}px`; d.innerHTML = `<div class="lb-elf">${elfSVG(v)}</div><img alt="" src="${esc(src)}">`; layer.append(d); return { d, c, elf: d.firstElementChild, img: d.lastElementChild }; };
+    const centre = (c) => [(W - c.w) / 2, (H - c.h) / 2 - Math.min(56, H * 0.06)];
+    const full = (r, c) => [r.x + r.w / 2 - c.w / 2, r.y + r.h / 2 - c.h / 2];
+    const T = ([x, y], s = 1, rot = 0) => `translate(${x}px,${y}px) scale(${s}) rotate(${rot}deg)`;
+    const off = W * 0.62 + 160, D = 950;
+    const A = mk(oldSrc, oldR, 1), B = mk(newSrc, newR, 0);
+    const ca = centre(A.c), cb = centre(B.c);
+    const ring = (o) => `0 0 0 6px rgba(255,249,239,${o}), 0 24px 50px rgba(0,0,0,${0.45 * o})`;
+    const anims = [
+      A.d.animate([{ transform: T(full(oldR, A.c), 1 / A.c.s), offset: 0 }, { transform: T(ca), offset: 0.22 }, { transform: T([ca[0], ca[1] - 10], 1, -dir * 2), offset: 0.3 }, { transform: T([ca[0] - dir * off, ca[1] - 6], 1, -dir * 6), offset: 0.64 }, { transform: T([ca[0] - dir * off, ca[1] - 6], 1, -dir * 6), offset: 1 }], { duration: D, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }),
+      A.img.animate([{ boxShadow: ring(0) }, { boxShadow: ring(1), offset: 0.2 }, { boxShadow: ring(1) }], { duration: D, fill: 'both' }),
+      A.elf.animate([{ opacity: 0, transform: 'translateY(60px)' }, { opacity: 0, transform: 'translateY(60px)', offset: 0.18 }, { opacity: 1, transform: 'translateY(0)', offset: 0.32 }, { opacity: 1, transform: 'translateY(0)' }], { duration: D, fill: 'both' }),
+      B.d.animate([{ transform: T([cb[0] + dir * off, cb[1] - 6], 1, dir * 6), offset: 0 }, { transform: T([cb[0] + dir * off, cb[1] - 6], 1, dir * 6), offset: 0.36 }, { transform: T(cb), offset: 0.68, easing: 'ease-out' }, { transform: T(cb), offset: 0.76 }, { transform: T(full(newR, B.c), 1 / B.c.s), offset: 1 }], { duration: D, easing: 'cubic-bezier(.3,0,.25,1)', fill: 'both' }),
+      B.img.animate([{ boxShadow: ring(1) }, { boxShadow: ring(1), offset: 0.78 }, { boxShadow: ring(0) }], { duration: D, fill: 'both' }),
+      B.elf.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 1, transform: 'translateY(0)', offset: 0.72 }, { opacity: 0, transform: 'translateY(70px)', offset: 0.84 }, { opacity: 0, transform: 'translateY(70px)' }], { duration: D, fill: 'both' }),
+    ];
+    $$('.lb-elf', layer).forEach((e) => e.classList.add(dir > 0 ? 'run-l' : 'run-r'));
+    swapping = { anims, layer, done, t0: performance.now() };
+    anims[3].finished.then(() => { if (swapping && swapping.layer === layer) endSwap(); }).catch(() => {});
+    Sound.whoosh?.();
+  }
   function fitRect(p) {
     const W = innerWidth, H = innerHeight; const m = W < 820 ? 0 : 28; const top = W < 820 ? 0 : 64; const bottom = W < 820 ? 0 : 56;
     const aw = W - m * 2, ah = H - top - bottom; const r = p.width / p.height;
@@ -1897,10 +2012,16 @@ const LB = (() => {
     ui.bottom.hidden = !showInfo; ui.info.setAttribute('aria-pressed', showInfo);
     img.alt = p.description || titleOf(p);
   }
-  async function show(dir = 0, originRect = null, thumbSrc = null) {
+  async function show(dir = 0, originRect = null, thumbSrc = null, from = null) {
     const p = list[i]; cur = p; const t = ++loadToken; const target = fitRect(p);
     el.classList.add('loading');
-    if (originRect) {
+    const quick = swapping && performance.now() - swapping.t0 < 420; endSwap();
+    if (dir && from && !quick && !reduceMotion() && (img.currentSrc || img.src)) {
+      const oldSrc = img.currentSrc || img.src; const fr = fitRect(from); const oldR = { ...fr, x: fr.x + dragDx }; dragDx = 0;
+      const newSrc = opts.gallery?.srcOf(p.id) || Media.url(p.thumbnail_path);
+      img.classList.remove('anim'); img.style.opacity = '0'; place(target, false); img.src = newSrc;
+      elfSwap(dir, oldSrc, oldR, newSrc, target, () => { img.style.opacity = '1'; });
+    } else if (originRect) {
       img.src = thumbSrc || ''; placeFrom(originRect, target);
       img.style.opacity = '1';
       requestAnimationFrame(() => requestAnimationFrame(() => place(target, true)));
@@ -1928,7 +2049,7 @@ const LB = (() => {
     let n = i + d;
     if (n >= list.length && opts.total > list.length && LB.onNeedMore) { const more = await LB.onNeedMore(); if (more) list = more; }
     if (n < 0 || n >= list.length) { nudge(d); return; }
-    i = n; show(d);
+    const from = list[i]; i = n; show(d, null, null, from);
   }
   function nudge(d) { const r = fitRect(list[i]); place({ ...r, x: r.x - d * 24 }, true); setTimeout(() => place(r, true), 160); }
   function openLB(items, index, o = {}) {
@@ -1942,7 +2063,7 @@ const LB = (() => {
     wake();
   }
   function close(fromPop) {
-    if (!open) return; open = false; loadToken++;
+    if (!open) return; endSwap(); try { opts.onClose?.(list[i]); } catch {} open = false; loadToken++;
     const p = list[i]; const g = opts.gallery || Gallery.find(p.id); const rect = g?.rectOf(p.id);
     if (rect && !reduceMotion()) {
       const target = fitRect(p); img.classList.add('anim');
@@ -1992,7 +2113,7 @@ const LB = (() => {
     if (!dragging) return; dragging = false; el.style.background = '';
     const dt = performance.now() - t0; const vx = dx / Math.max(dt, 1);
     if (!axis) { if (e.type === 'pointerup' && isTouch()) { el.classList.toggle('idle'); } return; }
-    if (axis === 'x' && (Math.abs(dx) > 70 || Math.abs(vx) > 0.5)) { const d = dx < 0 ? 1 : -1; if (list[i + d] || (d > 0 && opts.total > list.length)) step(d); else place(fitRect(list[i]), true); }
+    if (axis === 'x' && (Math.abs(dx) > 70 || Math.abs(vx) > 0.5)) { const d = dx < 0 ? 1 : -1; if (list[i + d] || (d > 0 && opts.total > list.length)) { dragDx = dx; step(d); } else place(fitRect(list[i]), true); }
     else if (axis === 'y' && dy > 110) close();
     else place(fitRect(list[i]), true);
   };
@@ -3390,7 +3511,9 @@ const Admin = (() => {
   const UNLOCK_KEY = 'memory-lane.studio';
   const NAV = [['/admin', 'Overview', 'home'], ['/admin/albums', 'Albums', 'folder'], ['/admin/upload', 'Upload', 'upload'], ['/admin/photos', 'Photographs', 'images'], ['/admin/settings', 'Settings', 'settings']];
   const ALLOWED = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif' };
-  const pref = { get album() { return sessionStorage.getItem('ml.adm.album') || ''; }, set album(v) { sessionStorage.setItem('ml.adm.album', v || ''); } };
+  const pref = { get album() { return sessionStorage.getItem('ml.adm.album') || ''; }, set album(v) { sessionStorage.setItem('ml.adm.album', v || ''); },
+    get exact() { try { return localStorage.getItem('ml.adm.exact') === '1'; } catch { return false; } }, set exact(v) { try { localStorage.setItem('ml.adm.exact', v ? '1' : '0'); } catch {} } };
+  const MASTER_EDGE = 3200;
   const unlocked = () => sessionStorage.getItem(UNLOCK_KEY) === '1';
   const M = () => Store.get();
   const albumsSorted = () => M().albums.slice().sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0) || String(b.created_at).localeCompare(String(a.created_at)));
@@ -3684,16 +3807,20 @@ const Admin = (() => {
       <div class="panel" style="margin-bottom:18px"><div class="form-grid">
         <div class="field"><label for="upAlbum">Upload into</label><select id="upAlbum">${albums.map((a) => `<option value="${a.id}" ${a.id === sel ? 'selected' : ''}>${esc(a.title)}${a.published ? '' : ' (draft)'}</option>`).join('')}<option value="__new" ${sel === '__new' ? 'selected' : ''}>+ Create a new album…</option></select></div>
         <div class="field" id="upNewWrap" ${sel === '__new' ? '' : 'hidden'}><label for="upNew">New album title</label><input id="upNew" maxlength="160" placeholder="e.g. Christmas Morning 2026"></div>
-      </div></div>
+        <div class="field"><label for="upQuality">Download quality</label><select id="upQuality"><option value="hq" ${pref.exact ? '' : 'selected'}>High quality, 3200 px (recommended)</option><option value="exact" ${pref.exact ? 'selected' : ''}>Exact original files</option></select>
+          <small class="hint" id="upQualityHint"></small></div>
+      </div><p class="hint" style="margin:14px 0 0">The album is only used to organise photos here in the Studio. On the website every photo from published albums appears in one continuous feed, newest uploads first.</p></div>
       <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Choose photographs to upload">
         <div class="glyph">${icon('upload', 'lg')}</div>
         <h3>Drop photographs here</h3>
-        <p>or choose files · JPEG, PNG, WebP or AVIF · up to ${CONFIG.MAX_UPLOAD_MB} MB each<br>Originals are kept exactly as uploaded.</p>
+        <p>or choose files · JPEG, PNG, WebP or AVIF · up to ${CONFIG.MAX_UPLOAD_MB} MB each</p>
         <span class="btn btn-dark">${icon('plus', 'sm')} Choose photographs</span>
         <input type="file" id="upFiles" multiple accept="image/jpeg,image/png,image/webp,image/avif" hidden>
       </div>
       <div id="upOverall"></div><div class="queue" id="queue"></div>`;
     const albumSel = $('#upAlbum');
+    const qSel = $('#upQuality'); const qHint = () => { $('#upQualityHint').textContent = qSel.value === 'exact' ? 'Camera files are often 8–15 MB, so the 1 GB GitHub limit fills after about 70–120 photos.' : 'Big photos are saved as a sharp 3200 px JPEG (about 1–2 MB, fine for prints up to A3). Roughly 500–600 photos fit in 1 GB.'; };
+    qSel.addEventListener('change', () => { pref.exact = qSel.value === 'exact'; qHint(); }); qHint();
     albumSel.addEventListener('change', () => { $('#upNewWrap').hidden = albumSel.value !== '__new'; if (albumSel.value !== '__new') pref.album = albumSel.value; });
     const drop = $('#drop'), input = $('#upFiles');
     drop.addEventListener('click', () => input.click());
@@ -3739,14 +3866,14 @@ const Admin = (() => {
     }
     function add(files, albumId) {
       const used = M().photos.reduce((s, p) => s + (p.file_size || 0) + (p.preview_size || 0) + (p.thumb_size || 0), 0) + items.filter(active).reduce((s, i) => s + i.file.size * 1.12, 0);
-      let budget = CONFIG.PAGES_LIMIT_MB * 1048576 - used;
+      let budget = CONFIG.PAGES_LIMIT_MB * 1048576 - used; const est = (f) => (pref.exact ? f.size : Math.min(f.size, 2.4 * 1048576)) * 1.12;
       files.forEach((file) => {
         const it = { id: crypto.randomUUID(), file, albumId, status: 'queued', progress: 0, error: '', xhrs: [], thumb: null, name: safeFileName(file.name).slice(0, 255) };
         items.push(it);
         if (file.size > CONFIG.MAX_UPLOAD_MB * 1048576) { it.status = 'failed'; it.error = `Larger than ${CONFIG.MAX_UPLOAD_MB} MB`; it.fatal = true; }
         else if (file.size === 0) { it.status = 'failed'; it.error = 'Empty file'; it.fatal = true; }
-        else if (file.size * 1.12 > budget) { it.status = 'failed'; it.error = 'Not enough space left on GitHub Pages (1 GB limit)'; it.fatal = true; }
-        else budget -= file.size * 1.12;
+        else if (est(file) > budget) { it.status = 'failed'; it.error = 'Not enough space left on GitHub Pages (1 GB limit)'; it.fatal = true; }
+        else budget -= est(file);
       });
       draw(); pump();
     }
@@ -3807,21 +3934,24 @@ const Admin = (() => {
       if (type === 'image/heic') { it.fatal = true; throw new Error('HEIC'); }
       if (!type || !ALLOWED[type]) { it.fatal = true; throw new Error('invalid_mime'); }
       let v; const prev = decodeLock; let release; decodeLock = new Promise((r) => (release = r));
-      try { await prev; if (it.cancelled) return; v = await variants(it.file, [2048, 720]); } finally { release(); }
+      const shrink = !pref.exact; it.shrink = shrink;
+      try { await prev; if (it.cancelled) return; v = await variants(it.file, [2048, 720], shrink ? MASTER_EDGE : 0, type); } finally { release(); }
       if (it.cancelled) return;
       it.thumb = URL.createObjectURL(v.sizes[1].blob); it.status = 'uploading'; draw();
+      const master = v.master; const origBlob = master ? master.blob : it.file; const origExt = master ? 'jpg' : ALLOWED[type]; const origType = master ? 'image/jpeg' : type;
+      const origName = master ? it.name.replace(/\.[a-z0-9]+$/i, '') + '.jpg' : it.name;
       const pid = crypto.randomUUID(); const dir = `${it.albumId}/${pid}`;
-      const paths = { original: `media/originals/${dir}.${ALLOWED[type]}`, preview: `media/previews/${dir}.${v.sizes[0].ext}`, thumb: `media/thumbs/${dir}.${v.sizes[1].ext}` };
-      const total = it.file.size + v.sizes[0].blob.size + v.sizes[1].blob.size; let doneBytes = 0;
+      const paths = { original: `media/originals/${dir}.${origExt}`, preview: `media/previews/${dir}.${v.sizes[0].ext}`, thumb: `media/thumbs/${dir}.${v.sizes[1].ext}` };
+      const total = origBlob.size + v.sizes[0].blob.size + v.sizes[1].blob.size; let doneBytes = 0;
       const prog = (n) => { it.progress = Math.min(0.99, (doneBytes + n) / total); drawItem(it); drawOverall(); };
-      const shaO = await GH.blob(it.file, prog, it); doneBytes += it.file.size;
+      const shaO = await GH.blob(origBlob, prog, it); doneBytes += origBlob.size; it.savedSize = origBlob.size;
       if (it.cancelled) return;
       const shaP = await GH.blob(v.sizes[0].blob, prog, it); doneBytes += v.sizes[0].blob.size;
       const shaT = await GH.blob(v.sizes[1].blob, prog, it); doneBytes += v.sizes[1].blob.size;
       it.progress = 1;
       it.entry = {
         files: [{ path: paths.original, sha: shaO }, { path: paths.preview, sha: shaP }, { path: paths.thumb, sha: shaT }],
-        photo: { id: pid, album_id: it.albumId, original_path: paths.original, preview_path: paths.preview, thumbnail_path: paths.thumb, original_filename: it.name, display_title: null, description: null, mime_type: type, file_size: it.file.size, preview_size: v.sizes[0].blob.size, thumb_size: v.sizes[1].blob.size, width: v.width, height: v.height, created_at: nowISO() },
+        photo: { id: pid, album_id: it.albumId, original_path: paths.original, preview_path: paths.preview, thumbnail_path: paths.thumb, original_filename: origName, display_title: null, description: null, mime_type: origType, file_size: origBlob.size, preview_size: v.sizes[0].blob.size, thumb_size: v.sizes[1].blob.size, width: master ? master.w : v.width, height: master ? master.h : v.height, created_at: nowISO() },
       };
     }
     async function decode(file) {
@@ -3832,11 +3962,18 @@ const Admin = (() => {
         return im;
       }
     }
-    async function variants(file, edges) {
+    async function variants(file, edges, masterEdge = 0, type = '') {
       const src = await decode(file);
       const W = src.width || src.naturalWidth, H = src.height || src.naturalHeight;
       if (!W || !H) throw new Error('decode failed');
-      const sizes = []; let current = src, cw = W, ch = H;
+      const sizes = []; let current = src, cw = W, ch = H; let master = null;
+      // A sharp JPEG "original" for big files (saves GitHub space). Small JPEGs are kept exactly as they are.
+      if (masterEdge && (Math.max(W, H) > masterEdge || file.size > 4 * 1048576 || type !== 'image/jpeg')) {
+        const sc = Math.min(1, masterEdge / Math.max(W, H)); const mw = Math.round(W * sc), mh = Math.round(H * sc);
+        const c = canvas(mw, mh); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, mw, mh); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, mw, mh);
+        const b = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.92)); if (!b) throw new Error('encode failed');
+        if (b.size < file.size || type !== 'image/jpeg') master = { blob: b, w: mw, h: mh };
+      }
       for (const edge of edges) {
         const scale = Math.min(1, edge / Math.max(W, H));
         const tw = Math.max(1, Math.round(W * scale)), th = Math.max(1, Math.round(H * scale));
@@ -3846,7 +3983,7 @@ const Admin = (() => {
         current = c; cw = tw; ch = th;
       }
       src.close?.();
-      return { width: W, height: H, sizes };
+      return { width: W, height: H, sizes, master };
     }
     const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
     async function encode(c, q) {
@@ -3857,7 +3994,7 @@ const Admin = (() => {
       return { blob: b, ext: 'jpg' };
     }
     function stLabel(it) {
-      return { queued: 'Waiting…', processing: 'Preparing previews…', uploading: `Uploading · ${Math.round(it.progress * 100)}% of ${fmtBytes(it.file.size)}`, ready: 'Uploaded · waiting to save', saving: 'Saving to GitHub…', done: `Saved · ${fmtBytes(it.file.size)}`, failed: it.error, cancelled: 'Cancelled' }[it.status];
+      return { queued: 'Waiting…', processing: 'Preparing previews…', uploading: `Uploading · ${Math.round(it.progress * 100)}% of ${fmtBytes(it.file.size)}`, ready: 'Uploaded · waiting to save', saving: 'Saving to GitHub…', done: `Saved · ${fmtBytes(it.savedSize || it.file.size)}${it.savedSize && it.savedSize < it.file.size ? ` (from ${fmtBytes(it.file.size)})` : ''}`, failed: it.error, cancelled: 'Cancelled' }[it.status];
     }
     function itemHTML(it) {
       const act = ['queued', 'processing', 'uploading', 'ready'].includes(it.status) ? `<button class="icon-btn" data-cancel="${it.id}" aria-label="Cancel ${esc(it.name)}">${icon('x', 'sm')}</button>`
