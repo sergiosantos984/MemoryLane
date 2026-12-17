@@ -533,6 +533,24 @@
    "height": 640,
    "created_at": "2026-12-17T01:45:25.339Z",
    "display_order": 30
+  },
+  {
+   "id": "57c49fe9-44a5-430f-ac24-20fd0524aba5",
+   "album_id": "96fc5a48-966f-4f34-be86-d6cd09bd5fc9",
+   "original_path": "media/originals/96fc5a48-966f-4f34-be86-d6cd09bd5fc9/57c49fe9-44a5-430f-ac24-20fd0524aba5.jpg",
+   "preview_path": "media/previews/96fc5a48-966f-4f34-be86-d6cd09bd5fc9/57c49fe9-44a5-430f-ac24-20fd0524aba5.webp",
+   "thumbnail_path": "media/thumbs/96fc5a48-966f-4f34-be86-d6cd09bd5fc9/57c49fe9-44a5-430f-ac24-20fd0524aba5.webp",
+   "original_filename": "DSC05189.jpg",
+   "display_title": null,
+   "description": null,
+   "mime_type": "image/jpeg",
+   "file_size": 464950,
+   "preview_size": 326982,
+   "thumb_size": 48688,
+   "width": 1365,
+   "height": 2048,
+   "created_at": "2026-12-17T02:02:32.810Z",
+   "display_order": 31
   }
  ]
 }
