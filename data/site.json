@@ -49,6 +49,20 @@
    "display_order": 3,
    "created_at": "2026-12-14T19:08:39+00:00",
    "updated_at": "2026-12-14T19:10:39+00:00"
+  },
+  {
+   "id": "0696e2cb-418d-49c4-b40e-bda573cb920f",
+   "title": "Holiday Concert",
+   "slug": "holiday-concert",
+   "description": null,
+   "event_date": null,
+   "visibility": "public",
+   "published": false,
+   "cover_photo_id": null,
+   "cover_path": null,
+   "display_order": 4,
+   "created_at": "2026-12-17T01:56:32.479Z",
+   "updated_at": "2026-12-17T01:56:32.479Z"
   }
  ],
  "photos": [
