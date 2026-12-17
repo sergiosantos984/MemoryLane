@@ -341,24 +341,6 @@
    "display_order": 9
   },
   {
-   "id": "3e7b0f78-a2dd-4f99-bf0b-679688040bb1",
-   "album_id": "70a71863-4191-4079-a16e-86e19dcbc72b",
-   "original_path": "media/originals/70a71863-4191-4079-a16e-86e19dcbc72b/3e7b0f78-a2dd-4f99-bf0b-679688040bb1.jpg",
-   "preview_path": "media/previews/70a71863-4191-4079-a16e-86e19dcbc72b/3e7b0f78-a2dd-4f99-bf0b-679688040bb1.webp",
-   "thumbnail_path": "media/thumbs/70a71863-4191-4079-a16e-86e19dcbc72b/3e7b0f78-a2dd-4f99-bf0b-679688040bb1.webp",
-   "original_filename": "97-DSC05023.jpg",
-   "display_title": null,
-   "description": null,
-   "mime_type": "image/jpeg",
-   "file_size": 2086321,
-   "preview_size": 551202,
-   "thumb_size": 84006,
-   "width": 2133,
-   "height": 3200,
-   "created_at": "2026-12-15T17:58:20.891Z",
-   "display_order": 10
-  },
-  {
    "id": "da12763c-24ad-4040-855c-de182c52aa34",
    "album_id": "70a71863-4191-4079-a16e-86e19dcbc72b",
    "original_path": "media/originals/70a71863-4191-4079-a16e-86e19dcbc72b/da12763c-24ad-4040-855c-de182c52aa34.jpg",
