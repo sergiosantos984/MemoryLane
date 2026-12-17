@@ -85,24 +85,6 @@
    "created_at": "2026-12-14T19:10:39+00:00"
   },
   {
-   "id": "839b934f-fe21-47e1-8406-f656e7f0cc84",
-   "album_id": "70a71863-4191-4079-a16e-86e19dcbc72b",
-   "original_path": "media/originals/70a71863-4191-4079-a16e-86e19dcbc72b/839b934f-fe21-47e1-8406-f656e7f0cc84.jpg",
-   "preview_path": "media/previews/70a71863-4191-4079-a16e-86e19dcbc72b/839b934f-fe21-47e1-8406-f656e7f0cc84.webp",
-   "thumbnail_path": "media/thumbs/70a71863-4191-4079-a16e-86e19dcbc72b/839b934f-fe21-47e1-8406-f656e7f0cc84.webp",
-   "original_filename": "141d5016e76d45a39af60f3a569f43a9.jpg",
-   "display_title": "A Visit with Santa 02",
-   "description": null,
-   "mime_type": "image/jpeg",
-   "file_size": 725709,
-   "preview_size": 193872,
-   "thumb_size": 38160,
-   "width": 1575,
-   "height": 2100,
-   "display_order": 2,
-   "created_at": "2026-12-14T19:10:39+00:00"
-  },
-  {
    "id": "b4df7d57-7e27-4979-9efa-639aaf14a14e",
    "album_id": "70a71863-4191-4079-a16e-86e19dcbc72b",
    "original_path": "media/originals/70a71863-4191-4079-a16e-86e19dcbc72b/b4df7d57-7e27-4979-9efa-639aaf14a14e.jpg",
