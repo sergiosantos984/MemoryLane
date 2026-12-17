@@ -85,24 +85,6 @@
    "created_at": "2026-12-14T19:10:39+00:00"
   },
   {
-   "id": "b4df7d57-7e27-4979-9efa-639aaf14a14e",
-   "album_id": "70a71863-4191-4079-a16e-86e19dcbc72b",
-   "original_path": "media/originals/70a71863-4191-4079-a16e-86e19dcbc72b/b4df7d57-7e27-4979-9efa-639aaf14a14e.jpg",
-   "preview_path": "media/previews/70a71863-4191-4079-a16e-86e19dcbc72b/b4df7d57-7e27-4979-9efa-639aaf14a14e.webp",
-   "thumbnail_path": "media/thumbs/70a71863-4191-4079-a16e-86e19dcbc72b/b4df7d57-7e27-4979-9efa-639aaf14a14e.webp",
-   "original_filename": "5291aa41d57a41a9b4a4a179a6fcda79.jpg",
-   "display_title": "A Visit with Santa 03",
-   "description": null,
-   "mime_type": "image/jpeg",
-   "file_size": 958896,
-   "preview_size": 269312,
-   "thumb_size": 53638,
-   "width": 1800,
-   "height": 2400,
-   "display_order": 3,
-   "created_at": "2026-12-14T19:10:39+00:00"
-  },
-  {
    "id": "01ae3f3a-5578-4d4a-8aa9-4382bdb0c111",
    "album_id": "96fc5a48-966f-4f34-be86-d6cd09bd5fc9",
    "original_path": "media/originals/96fc5a48-966f-4f34-be86-d6cd09bd5fc9/01ae3f3a-5578-4d4a-8aa9-4382bdb0c111.jpg",
