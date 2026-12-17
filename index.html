@@ -412,7 +412,7 @@ kbd{font-family:var(--sans);font-size:11px;border:1px solid #DCCFB6;border-botto
 .foot-site .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:56px;font-size:13px;color:var(--muted)}
 .foot-site .row a:hover{color:var(--charcoal)}
 
-/* favourites */
+/* favorites */
 .fav-bar{position:sticky;top:calc(var(--nav-h) + 10px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 10px 10px 22px;margin-bottom:28px;border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);box-shadow:var(--shadow-soft);transition:top .55s var(--ease-out)}
 .nav-hidden .fav-bar{top:10px}
 .fav-bar .count{font-size:14px}
@@ -1077,6 +1077,33 @@ body.admin-mode .overall .bar i{background:var(--gold)}
 @media (max-width:760px){.lb-elf{width:70px;height:107px;margin-left:-35px;top:calc(100% - 30px)}.feed-head{padding-right:56px}.feed-peek{width:40px;height:62px}}
 .panel>.hint{font-size:13px;line-height:1.5;color:var(--muted)}
 
+/* ---------- albums as story highlights above the feed ---------- */
+.hl{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scrollbar-width:none;padding:clamp(26px,3.5vw,40px) 2px 6px;margin:0 -2px;scroll-margin-top:calc(var(--nav-h) + 10px)}
+.hl::-webkit-scrollbar{display:none}
+.hl-i{flex:0 0 auto;width:clamp(76px,8vw,104px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:var(--charcoal);text-align:center}
+.hl-i[hidden]{display:none!important}
+.hl-i .ring{position:relative;width:100%;aspect-ratio:1;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#D8B66C,#F6E3AE,#C92B36,#D8B66C);transition:transform .35s var(--ease)}
+.hl-i .ring img,.hl-i .ring .all{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--white);background:#EDE4D6}
+.hl-i .ring .all{display:grid;place-items:center;color:var(--red)}
+.hl-i b{font-weight:500;font-size:13px;line-height:1.25;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hl-i small{font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:-4px}
+.hl-i:hover .ring{transform:translateY(-3px)}
+.hl-i.on .ring{background:conic-gradient(from 200deg,#C92B36,#851D2B,#C92B36);transform:scale(1.04)}
+.hl-i.on b{color:var(--red)}
+.hl-i:focus-visible{outline:none}.hl-i:focus-visible .ring{box-shadow:0 0 0 3px rgba(201,43,54,.35)}
+.hl + .owner-bar,.hl + .feed{margin-top:18px}
+/* ---------- owner mode ---------- */
+.owner-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding:12px 16px;border-radius:14px;background:#FFF3DC;border:1px solid #EBD3A2;font-size:14px;color:#5B4320}
+.owner-bar span{flex:1;min-width:200px}
+.btn-sm{min-height:36px;padding:6px 14px;font-size:13px}
+.ft .del{position:absolute;left:8px;top:8px;z-index:3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:0;background:rgba(4,16,28,.6);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.ft .del:hover{background:var(--red);transform:scale(1.08)}
+@media (hover:none){.ft .del{width:30px;height:30px;left:5px;top:5px}}
+.ft.removing{opacity:0!important;transform:scale(.8)!important;transition:opacity .4s,transform .4s}
+.lb-del:hover{color:#ff8a8a}
+.hl-i .ring{flex:none;height:auto;overflow:hidden}
+.hl-i .ring img,.hl-i .ring .all{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
+
 </style>
 </head>
 <body>
@@ -1129,7 +1156,7 @@ body.admin-mode .overall .bar i{background:var(--gold)}
     <a class="brand" href="/" data-link aria-label="Memory Lane — home"><span class="mark" aria-hidden="true">M</span>Memory Lane</a>
     <nav class="nav-links" aria-label="Main">
       <a href="/gallery" data-link data-nav="gallery">Gallery</a>
-      <a href="/favourites" data-link data-nav="favourites">Favourites<span class="fav-count" data-fav-count aria-hidden="true">0</span></a>
+      <a href="/favorites" data-link data-nav="favorites">Favorites<span class="fav-count" data-fav-count aria-hidden="true">0</span></a>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn sound-btn" type="button" aria-pressed="false" aria-label="Turn sound on" title="Sound"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="slash" d="M16 9l6 6M22 9l-6 6"/></svg></button>
@@ -1144,7 +1171,7 @@ body.admin-mode .overall .bar i{background:var(--gold)}
   <nav aria-label="Mobile">
     <a href="/" data-link>Home</a>
     <a href="/gallery" data-link>Gallery</a>
-    <a href="/favourites" data-link>Favourites <span class="fav-count" data-fav-count>0</span></a>
+    <a href="/favorites" data-link>Favorites <span class="fav-count" data-fav-count>0</span></a>
     <a href="#" data-open-search>Search</a>
   </nav>
   <p class="sheet-foot">Every moment deserves to be remembered.</p>
@@ -1162,8 +1189,9 @@ body.admin-mode .overall .bar i{background:var(--gold)}
     <div class="lb-top">
       <span class="lb-count" id="lbCount" aria-live="polite"></span>
       <div class="lb-actions">
-        <button class="icon-btn" type="button" id="lbFav" aria-label="Add to favourites" aria-pressed="false"><svg class="i"><use href="#i-heart"/></svg></button>
+        <button class="icon-btn" type="button" id="lbFav" aria-label="Add to favorites" aria-pressed="false"><svg class="i"><use href="#i-heart"/></svg></button>
         <button class="icon-btn" type="button" id="lbDl" aria-label="Download original"><svg class="i"><use href="#i-download"/></svg></button>
+        <button class="icon-btn lb-del" type="button" id="lbDel" aria-label="Delete this photo" hidden><svg class="i"><use href="#i-trash"/></svg></button>
         <button class="icon-btn" type="button" id="lbInfo" aria-label="Show details" aria-pressed="false"><svg class="i"><use href="#i-info"/></svg></button>
         <button class="icon-btn" type="button" id="lbClose" aria-label="Close viewer"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
@@ -1247,8 +1275,8 @@ function fmtBytes(b) {
   do { b /= 1024; i++; } while (b >= 1024 && i < u.length - 1);
   return `${b.toFixed(b >= 100 || i === 0 ? 0 : 1)} ${u[i]}`;
 }
-const fmtDate = (d, o = { month: 'long', year: 'numeric' }) => d ? new Date(d).toLocaleDateString('en-GB', o) : '';
-const fmtNum = (n) => Number(n || 0).toLocaleString('en-GB');
+const fmtDate = (d, o = { month: 'long', year: 'numeric' }) => d ? new Date(d).toLocaleDateString('en-US', o) : '';
+const fmtNum = (n) => Number(n || 0).toLocaleString('en-US');
 const plural = (n, one, many) => `${fmtNum(n)} ${Number(n) === 1 ? one : many}`;
 const slugify = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 100) || 'album';
 const titleOf = (p) => p.display_title || (p.original_filename || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
@@ -1322,7 +1350,7 @@ function confirmBox({ title, text, ok = 'Confirm', danger = false, typeToConfirm
 }
 
 /* =========================================================================
-   FAVOURITES (localStorage, no account needed)
+   FAVORITES (localStorage, no account needed)
    ========================================================================= */
 const Fav = (() => {
   const KEY = 'memory-lane.favourites.v1';
@@ -1512,7 +1540,7 @@ async function render() {
     if (path === '/') await viewHome(ctx);
     else if (path === '/gallery') await viewGallery(ctx);
     else if ((m = path.match(/^\/album\/([a-z0-9-]+)$/))) await viewAlbum(ctx, m[1]);
-    else if (path === '/favourites') await viewFavourites(ctx);
+    else if (path === '/favorites' || path === '/favourites') await viewFavorites(ctx);
     else viewNotFound();
   } finally {
     if (token === renderToken) { afterRender(path); Topbar.done(); }
@@ -1626,7 +1654,7 @@ const Gallery = (() => {
         <button class="open" type="button" aria-label="Open ${esc(title)}"></button>
         <span class="badge" aria-hidden="true">${icon('heart', 'sm')}</span>
         <div class="tools">
-          <button type="button" class="fv" aria-label="Favourite ${esc(title)}" aria-pressed="${Fav.has(p.id)}">${icon('heart', 'sm')}</button>
+          <button type="button" class="fv" aria-label="Favorite ${esc(title)}" aria-pressed="${Fav.has(p.id)}">${icon('heart', 'sm')}</button>
           <button type="button" class="dl" aria-label="Download ${esc(title)}">${icon('download', 'sm')}</button>
         </div>`;
       this.syncFav(t, p.id);
@@ -1639,7 +1667,7 @@ const Gallery = (() => {
     onClick(e) {
       const t = e.target.closest('.tile'); if (!t) return;
       const id = t.dataset.id; const idx = this.items.findIndex((p) => p.id === id); const p = this.items[idx];
-      if (e.target.closest('.fv')) { const on = Fav.toggle(p, this.album); Fav.updateBadges(true); const b = e.target.closest('.fv'); b.classList.remove('heart-pop'); void b.offsetWidth; b.classList.add('heart-pop'); if (on) celebrateAt(b); toast(on ? 'Added to favourites' : 'Removed from favourites', { ico: 'heart', ms: 1800 }); return; }
+      if (e.target.closest('.fv')) { const on = Fav.toggle(p, this.album); Fav.updateBadges(true); const b = e.target.closest('.fv'); b.classList.remove('heart-pop'); void b.offsetWidth; b.classList.add('heart-pop'); if (on) celebrateAt(b); toast(on ? 'Added to favorites' : 'Removed from favorites', { ico: 'heart', ms: 1800 }); return; }
       if (e.target.closest('.dl')) { sparkleAt(e.target.closest('.dl')); Downloads.single(p); return; }
       if (e.target.closest('.open')) this.onOpen?.(this.items, idx, t);
     }
@@ -1708,44 +1736,78 @@ const Gallery = (() => {
    ========================================================================= */
 const Feed = (() => {
   const BATCH = 36;
-  function html(total) {
-    return `<div class="feed-head"><div><span class="eyebrow">${plural(total, 'photograph', 'photographs')}</span><h3>Every <em>moment,</em> one after another.</h3></div>
-      <div class="feed-actions"><a class="btn btn-line" href="/favourites" data-link>${icon('heart', 'sm')} My favourites</a>${total ? `<button class="btn btn-red" type="button" id="feedDl">${icon('download', 'sm')} Download all</button>` : ''}</div></div>
-      <div class="feed" id="feed" aria-label="All photographs"></div>
+  const owner = () => (typeof Admin !== 'undefined' && Admin.canEdit?.()) || false;
+  function html(total, albums = []) {
+    const counts = albums.map((a) => Number(a.photo_count || 0));
+    return `<div class="feed-head"><div><span class="eyebrow" id="feedCount">${plural(total, 'photo', 'photos')}</span><h3 id="feedTitle">Every <em>moment,</em> one after another.</h3></div>
+      <div class="feed-actions"><a class="btn btn-line" href="/favorites" data-link>${icon('heart', 'sm')} My favorites</a>${total ? `<button class="btn btn-red" type="button" id="feedDl">${icon('download', 'sm')} <span>Download all</span></button>` : ''}</div></div>
+      ${albums.length ? `<div class="hl" role="tablist" aria-label="Albums">
+        <button class="hl-i on" type="button" role="tab" aria-selected="true" data-a=""><span class="ring"><span class="all">${icon('images')}</span></span><b>All photos</b><small>${total}</small></button>
+        ${albums.map((a, k) => `<button class="hl-i" type="button" role="tab" aria-selected="false" data-a="${esc(a.id)}"><span class="ring">${a.cover_key ? `<img alt="" src="${esc(Media.url(a.cover_key))}" loading="lazy">` : `<span class="all">${icon('image')}</span>`}</span><b>${esc(a.title)}</b><small>${counts[k]}</small></button>`).join('')}
+      </div>` : ''}
+      ${owner() ? `<div class="owner-bar" id="ownerBar">${icon('unlock', 'sm')} <span><b>Owner mode.</b> You can delete photos from here, or from inside the photo viewer.</span><button type="button" class="btn btn-line btn-sm" id="ownerLock">Lock</button></div>` : ''}
+      <div class="feed${owner() ? ' editable' : ''}" id="feed" aria-label="Photos"></div>
       <div class="feed-more" id="feedMore" hidden><div class="fm-elf">${elfSVG(1)}<span class="fm-card"></span></div><span>The elves are bringing more memories…</span></div>
-      ${total ? '' : `<div class="state"><div class="glyph">${icon('image')}</div><h3>The photographs are on their way</h3><p>Santa is still wrapping them. Please come back a little later.</p></div>`}`;
+      <div class="state" id="feedEmpty" ${total ? 'hidden' : ''}><div class="glyph">${icon('image')}</div><h3>The photos are on their way</h3><p>Santa is still wrapping them. Please come back a little later.</p></div>`;
   }
-  function mount(root, photos) {
+  function mount(root, allPhotos, albums = []) {
     const el = $('#feed', root); if (!el) return null;
-    const more = $('#feedMore', root); const tiles = new Map(); const byId = new Map(photos.map((p) => [p.id, p])); let shown = 0;
+    let all = allPhotos.slice(); let photos = all; let albumId = '';
+    const more = $('#feedMore', root); const tiles = new Map(); const byId = new Map(all.map((p) => [p.id, p])); let shown = 0;
+    let editable = owner();
     const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); en.target.classList.add('shown'); } }), { rootMargin: '0px 0px -6% 0px' });
     const render = (upto) => {
-      upto = Math.min(photos.length, upto); if (upto <= shown) return;
+      upto = Math.min(photos.length, upto); if (upto <= shown) { more.hidden = shown >= photos.length; return; }
       const frag = document.createDocumentFragment();
       for (let k = shown; k < upto; k++) {
         const p = photos[k]; const t = document.createElement('figure'); t.className = 'ft' + (Fav.has(p.id) ? ' is-fav' : ''); t.dataset.id = p.id; t.style.setProperty('--d', `${(k % 4) * 60}ms`);
         const title = titleOf(p);
-        t.innerHTML = `<img alt="${esc(p.description || title)}" src="${esc(Media.url(p.thumbnail_path))}" loading="lazy" decoding="async" draggable="false"><button class="open" type="button" aria-label="Open ${esc(title)}"></button><button class="fv" type="button" aria-label="Favourite ${esc(title)}" aria-pressed="${Fav.has(p.id)}">${icon('heart', 'sm')}</button>`;
+        t.innerHTML = `<img alt="${esc(p.description || title)}" src="${esc(Media.url(p.thumbnail_path))}" loading="lazy" decoding="async" draggable="false"><button class="open" type="button" aria-label="Open ${esc(title)}"></button><button class="fv" type="button" aria-label="Favorite ${esc(title)}" aria-pressed="${Fav.has(p.id)}">${icon('heart', 'sm')}</button>${editable ? `<button class="del" type="button" aria-label="Delete ${esc(title)}">${icon('trash', 'sm')}</button>` : ''}`;
         const im = t.querySelector('img'); im.onload = () => t.classList.add('loaded'); im.onerror = () => t.classList.add('loaded', 'gone');
         tiles.set(p.id, t); frag.append(t); io.observe(t);
       }
       el.append(frag); shown = upto; more.hidden = shown >= photos.length;
       if (reduceMotion()) tiles.forEach((t) => t.classList.add('shown'));
     };
+    const refreshHead = () => {
+      const a = albums.find((x) => x.id === albumId);
+      $('#feedCount', root).textContent = plural(photos.length, 'photo', 'photos');
+      $('#feedTitle', root).innerHTML = a ? `<em>${esc(a.title)}</em>` : 'Every <em>moment,</em> one after another.';
+      const dl = $('#feedDl', root); if (dl) { dl.hidden = !photos.length; dl.querySelector('span').textContent = a ? 'Download album' : 'Download all'; }
+      $('#feedEmpty', root).hidden = !!photos.length;
+      $$('.hl-i', root).forEach((b) => { const id = b.dataset.a; const n = id ? all.filter((p) => p.album_id === id).length : all.length; b.querySelector('small').textContent = n; b.hidden = !!id && !n; });
+    };
+    const reset = () => { io.disconnect(); el.innerHTML = ''; tiles.clear(); shown = 0; render(BATCH); refreshHead(); };
     render(BATCH);
     const sio = new IntersectionObserver((ents) => { if (ents[0].isIntersecting) render(shown + BATCH); }, { rootMargin: '1400px 0px' }); sio.observe(more);
+    // albums
+    $$('.hl-i', root).forEach((b) => b.addEventListener('click', () => {
+      albumId = b.dataset.a; photos = albumId ? all.filter((p) => p.album_id === albumId) : all;
+      $$('.hl-i', root).forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+      Sound.pop?.(); reset();
+      const top = el.getBoundingClientRect().top; if (top < 0 || top > innerHeight * 0.7) $('.hl', root).scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    }));
+    // removing photos (owner mode)
+    const removeLocal = (ids) => {
+      const gone = new Set(ids); all = all.filter((p) => !gone.has(p.id)); photos = photos.filter((p) => !gone.has(p.id));
+      ids.forEach((id) => { const t = tiles.get(id); if (t) { t.classList.add('removing'); setTimeout(() => t.remove(), 450); } tiles.delete(id); byId.delete(id); });
+      shown = Math.max(0, shown - ids.length); refreshHead(); setTimeout(() => render(shown + 1), 500);
+    };
+    const del = async (ids) => { if (await Admin.deletePhotos(ids)) removeLocal(ids); };
     const adapter = {
-      rectOf(id) { const t = tiles.get(id); const p = byId.get(id); if (!t || !p) return null; const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return null; const s = Math.max(r.width / p.width, r.height / p.height); const w = p.width * s, h = p.height * s; return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h }; },
+      rectOf(id) { const t = tiles.get(id); const p = byId.get(id); if (!t || !p || !t.isConnected) return null; const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return null; const s = Math.max(r.width / p.width, r.height / p.height); const w = p.width * s, h = p.height * s; return { left: r.left + (r.width - w) / 2, top: r.top + (r.height - h) / 2, width: w, height: h }; },
       srcOf(id) { const im = tiles.get(id)?.querySelector('img'); return im?.complete && im.naturalWidth ? im.currentSrc : null; },
     };
     const onClose = (p) => { const k = photos.findIndex((x) => x.id === p.id); if (k < 0) return; if (k >= shown) render(k + 1 + BATCH); const t = tiles.get(p.id); const r = t?.getBoundingClientRect(); if (t && r && (r.bottom < 0 || r.top > innerHeight)) { t.scrollIntoView({ block: 'center' }); t.classList.add('shown'); } };
     el.addEventListener('click', (e) => {
-      const t = e.target.closest('.ft'); if (!t) return; const id = t.dataset.id; const p = byId.get(id);
-      if (e.target.closest('.fv')) { const b = e.target.closest('.fv'); const on = Fav.toggle(p, null); Fav.updateBadges(true); b.classList.remove('heart-pop'); void b.offsetWidth; b.classList.add('heart-pop'); if (on) celebrateAt(b); toast(on ? 'Added to favourites' : 'Removed from favourites', { ico: 'heart', ms: 1800 }); return; }
-      if (e.target.closest('.open')) { LB.onNeedMore = null; LB.open(photos, photos.indexOf(p), { gallery: adapter, total: photos.length, onClose }); }
+      const t = e.target.closest('.ft'); if (!t) return; const id = t.dataset.id; const p = byId.get(id); if (!p) return;
+      if (e.target.closest('.del')) { del([id]); return; }
+      if (e.target.closest('.fv')) { const b = e.target.closest('.fv'); const on = Fav.toggle(p, null); Fav.updateBadges(true); b.classList.remove('heart-pop'); void b.offsetWidth; b.classList.add('heart-pop'); if (on) celebrateAt(b); toast(on ? 'Added to favorites' : 'Removed from favorites', { ico: 'heart', ms: 1800 }); return; }
+      if (e.target.closest('.open')) { LB.onNeedMore = null; const list = photos.slice(); LB.open(list, list.indexOf(p), { gallery: adapter, total: list.length, onClose, onDelete: editable ? async (q) => { if (await Admin.deletePhotos([q.id])) { removeLocal([q.id]); return true; } return false; } : null }); }
     });
+    $('#ownerLock', root)?.addEventListener('click', () => { Admin.lock(); editable = false; $$('.ft .del', root).forEach((x) => x.remove()); $('#ownerBar', root)?.remove(); el.classList.remove('editable'); toast('Locked. Delete buttons are hidden again.', { ico: 'lock' }); });
     const unsub = Fav.on(() => { if (!document.body.contains(el)) { unsub(); return; } tiles.forEach((t, id) => { const on = Fav.has(id); t.classList.toggle('is-fav', on); t.querySelector('.fv')?.setAttribute('aria-pressed', on); }); });
-    $('#feedDl', root)?.addEventListener('click', async (e) => { const b = e.currentTarget; b.disabled = true; try { await Downloads.zip(photos, 'memory-lane-photos', { type: 'all_zip' }); } catch (er) { toast(friendly(er, 'The download could not be prepared.'), { error: true }); } finally { b.disabled = false; } });
+    $('#feedDl', root)?.addEventListener('click', async (e) => { const b = e.currentTarget; const a = albums.find((x) => x.id === albumId); b.disabled = true; try { await Downloads.zip(photos, a ? a.slug : 'memory-lane-photos', { type: a ? 'album_zip' : 'all_zip' }); } catch (er) { toast(friendly(er, 'The download could not be prepared.'), { error: true }); } finally { b.disabled = false; } });
     return { adapter };
   }
   return { html, mount };
@@ -1758,7 +1820,7 @@ function footer() {
   return `<footer class="foot-site"><div class="reindeer-sky">${HERD_SVG}</div><div class="wrap">
     <p class="big rv">Merry Christmas<br>from <em>Memory Lane.</em></p>
     <div class="row"><span>© ${new Date().getFullYear()} Memory Lane · Christmas is made of moments</span>
-      <span style="display:flex;gap:22px;flex-wrap:wrap"><a href="/gallery" data-link>Gallery</a><a href="/favourites" data-link>Favourites</a><button class="replay" type="button" onclick="window.__mlReplay()">Replay the magic</button><a href="/admin" data-link>Studio</a></span></div>
+      <span style="display:flex;gap:22px;flex-wrap:wrap"><a href="/gallery" data-link>Gallery</a><a href="/favorites" data-link>Favorites</a><button class="replay" type="button" onclick="window.__mlReplay()">Replay the magic</button><a href="/admin" data-link>Studio</a></span></div>
   </div></footer>`;
 }
 function albumCards(albums) {
@@ -1799,30 +1861,30 @@ function errorState(msg, retry = true) {
 
 async function viewHome(ctx) {
   setTitle('');
-  let photos = [];
-  try { photos = await Data.feed(); }
+  let photos = [], albums = [];
+  try { [photos, albums] = await Promise.all([Data.feed(), Data.albums()]); }
   catch (e) { if (!ctx.alive()) return; app.innerHTML = `<div class="view">${Village.render()}<section class="chapter">${errorState(friendly(e))}</section></div>`; Village.mount(app); return; }
   if (!ctx.alive()) return;
   const settings = await Data.settings().catch(() => ({}));
   const featured = photos.find((p) => p.id === settings.hero_photo_id && p.width <= p.height * 1.1) || pickFeatured(photos)[0] || photos[0] || null;
   const still = () => {
-    app.innerHTML = `<div class="view">${Village.render(settings)}${memoriesHTML(photos, featured)}${footer()}</div>`;
-    Village.mount(app); afterMemories(photos);
+    app.innerHTML = `<div class="view">${Village.render(settings)}${memoriesHTML(photos, featured, albums)}${footer()}</div>`;
+    Village.mount(app); afterMemories(photos, albums);
   };
   if (reduceMotion() || !Film.supported()) { still(); return; }
-  app.innerHTML = `<div class="view">${Film.render(featured, settings)}${memoriesHTML(photos, featured)}${footer()}</div>`;
-  afterMemories(photos);
+  app.innerHTML = `<div class="view">${Film.render(featured, settings)}${memoriesHTML(photos, featured, albums)}${footer()}</div>`;
+  afterMemories(photos, albums);
   Film.mount(app, { featured, onFail: () => { if (ctx.alive()) still(); } });
 }
-function memoriesHTML(photos, featured) {
+function memoriesHTML(photos, featured, albums = []) {
   return `<section class="memories" id="memories" aria-labelledby="memTitle">
-    ${featured ? `<div class="m-banner"><img alt="${esc(featured.description || titleOf(featured))}" src="${esc(Media.url(featured.preview_path))}"><div class="t"><span class="n">06</span><h2 id="memTitle">The memories</h2><p>Santa’s journey ends here, and the real Christmas photographs take centre stage. Open any of them, keep your favourites and download them in full quality.</p><a class="btn btn-red btn-big magnetic" href="#memFeed" data-scroll-to="memFeed">See the photographs</a></div></div>` : ''}
-    <div class="wrap feed-wrap" id="memFeed"><span class="feed-peek elf" aria-hidden="true">${elfSVG(0)}</span>${Feed.html(photos.length)}</div>
+    ${featured ? `<div class="m-banner"><img alt="${esc(featured.description || titleOf(featured))}" src="${esc(Media.url(featured.preview_path))}"><div class="t"><span class="n">06</span><h2 id="memTitle">The memories</h2><p>Santa’s journey ends here, and the real Christmas photographs take center stage. Open any of them, keep your favorites and download them in full quality.</p><a class="btn btn-red btn-big magnetic" href="#memFeed" data-scroll-to="memFeed">See the photographs</a></div></div>` : ''}
+    <div class="wrap feed-wrap" id="memFeed"><span class="feed-peek elf" aria-hidden="true">${elfSVG(0)}</span>${Feed.html(photos.length, albums)}</div>
   </section>`;
 }
-function afterMemories(photos) {
+function afterMemories(photos, albums = []) {
   $$('[data-scroll-to]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); document.getElementById(b.dataset.scrollTo)?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' }); }));
-  Feed.mount(app, photos); observeReveals(); fixStaticLinks();
+  Feed.mount(app, photos, albums); observeReveals(); fixStaticLinks();
 }
 function pickFeatured(photos, heroId) {
   const land = photos.filter((p) => p.width > p.height), port = photos.filter((p) => p.width <= p.height);
@@ -1848,8 +1910,8 @@ async function viewGallery(ctx) {
     <section class="memories"><div class="wrap feed-wrap" id="galFeed"><div class="feed">${Array.from({ length: 9 }, () => '<figure class="ft shown skeleton"></figure>').join('')}</div></div></section>${footer()}</div>`;
   Snow.attach($('.page-night'), 0.6, { stars: true });
   try {
-    const photos = await Data.feed(); if (!ctx.alive()) return;
-    $('#galFeed').innerHTML = Feed.html(photos.length); Feed.mount(app, photos); fixStaticLinks();
+    const [photos, albums] = await Promise.all([Data.feed(), Data.albums()]); if (!ctx.alive()) return;
+    $('#galFeed').innerHTML = Feed.html(photos.length, albums); Feed.mount(app, photos, albums); fixStaticLinks();
   } catch (e) { if (ctx.alive()) $('#galFeed').innerHTML = errorState(friendly(e)); }
 }
 function tiltStacks(stacks) {
@@ -1911,9 +1973,9 @@ async function viewAlbum(ctx, slug) {
   LB.onNeedMore = async () => { await loadNext(); return g.items; };
   await loadNext();
 }
-async function viewFavourites(ctx) {
-  setTitle('My favourites');
-  app.innerHTML = `<div class="view">${nightHeader({ eyebrow: 'Your selection', title: 'My <em class="gold-text">favourites</em>', desc: 'The moments you’ve set aside, saved privately on this device. No account needed.' })}
+async function viewFavorites(ctx) {
+  setTitle('My favorites');
+  app.innerHTML = `<div class="view">${nightHeader({ eyebrow: 'Your selection', title: 'My <em class="gold-text">favorites</em>', desc: 'The moments you’ve set aside, saved privately on this device. No account needed.' })}
     <section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap" id="favWrap"></div></section>${footer()}</div>`;
   Snow.attach($('.page-night'), 0.6, { stars: true });
   const wrap = $('#favWrap');
@@ -1931,14 +1993,14 @@ async function viewFavourites(ctx) {
     <div class="fav-bar" id="favBar"><span class="count" id="favCount"></span>
       <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" id="favClear">Clear all</button><button class="btn btn-dark btn-sm" type="button" id="favDl">${icon('download', 'sm')} Download selection</button></span></div>
     <div class="gallery" id="favGallery"></div>
-    ${unavailable.length ? `<p class="locked-note">${icon('info', 'sm')} ${plural(unavailable.length, 'favourite is', 'favourites are')} no longer available. <button class="btn btn-ghost btn-sm" type="button" id="favPrune">Remove ${unavailable.length === 1 ? 'it' : 'them'}</button></p>` : ''}`;
-  const g = Gallery.create($('#favGallery'), { onOpen: (items, i) => LB.open(items, i, { gallery: g, favourites: true }) });
+    ${unavailable.length ? `<p class="locked-note">${icon('info', 'sm')} ${plural(unavailable.length, 'favorite is', 'favorites are')} no longer available. <button class="btn btn-ghost btn-sm" type="button" id="favPrune">Remove ${unavailable.length === 1 ? 'it' : 'them'}</button></p>` : ''}`;
+  const g = Gallery.create($('#favGallery'), { onOpen: (items, i) => LB.open(items, i, { gallery: g, favorites: true }) });
   g.set(available);
   const count = () => { const n = g.items.length; $('#favCount').innerHTML = `<strong>${fmtNum(n)}</strong> ${n === 1 ? 'photograph' : 'photographs'} · ${fmtBytes(g.items.reduce((s, p) => s + Number(p.file_size || 0), 0))}`; if (!n && !unavailable.length) { wrap.innerHTML = favEmpty(); fixStaticLinks(); } };
   count();
   const off = Fav.on(() => { g.items.filter((p) => !Fav.has(p.id)).forEach((p) => g.remove(p.id)); if (document.body.contains(wrap) && $('#favCount')) count(); else off(); });
-  $('#favDl').addEventListener('click', () => g.items.length ? Downloads.zip(g.items, 'memory-lane-favourites', { type: 'favourites_zip' }) : null);
-  $('#favClear').addEventListener('click', async () => { if (await confirmBox({ title: 'Clear all favourites?', text: 'This removes every photograph from your selection on this device. The photographs themselves aren’t affected.', ok: 'Clear favourites', danger: true })) { Fav.clear(); wrap.innerHTML = favEmpty(); fixStaticLinks(); } });
+  $('#favDl').addEventListener('click', () => g.items.length ? Downloads.zip(g.items, 'memory-lane-favorites', { type: 'favorites_zip' }) : null);
+  $('#favClear').addEventListener('click', async () => { if (await confirmBox({ title: 'Clear all favorites?', text: 'This removes every photograph from your selection on this device. The photographs themselves aren’t affected.', ok: 'Clear favorites', danger: true })) { Fav.clear(); wrap.innerHTML = favEmpty(); fixStaticLinks(); } });
   $('#favPrune')?.addEventListener('click', () => { unavailable.forEach((f) => Fav.remove(f.id)); $('#favPrune').closest('p').remove(); });
 }
 const favEmpty = () => `<div class="state"><div class="glyph">${icon('heart')}</div><h3>Nothing saved yet</h3><p>Tap the heart on any photograph to keep it here. When you’re ready, download your whole selection at once — in full original quality.</p><a class="btn btn-dark" href="/gallery" data-link>See the photographs</a></div>`;
@@ -2005,7 +2067,8 @@ const LB = (() => {
   function updateUI() {
     const p = list[i]; const total = opts.total || list.length;
     ui.count.textContent = `${i + 1} / ${total}`;
-    const on = Fav.has(p.id); ui.fav.classList.toggle('fav-on', on); ui.fav.setAttribute('aria-pressed', on); ui.fav.setAttribute('aria-label', on ? 'Remove from favourites' : 'Add to favourites');
+    if (ui.del) ui.del.hidden = !opts.onDelete;
+    const on = Fav.has(p.id); ui.fav.classList.toggle('fav-on', on); ui.fav.setAttribute('aria-pressed', on); ui.fav.setAttribute('aria-label', on ? 'Remove from favorites' : 'Add to favorites');
     ui.prev.disabled = i === 0; ui.next.disabled = i >= total - 1 && i >= list.length - 1;
     ui.title.textContent = titleOf(p);
     ui.sub.textContent = [p.description, `${p.width} × ${p.height}`, fmtBytes(p.file_size), p.original_filename].filter(Boolean).join('  ·  ');
@@ -2080,11 +2143,20 @@ const LB = (() => {
   ui.prev.addEventListener('click', () => step(-1));
   ui.next.addEventListener('click', () => step(1));
   ui.dl.addEventListener('click', () => Downloads.single(list[i]));
+  ui.del = $('#lbDel');
+  ui.del?.addEventListener('click', async () => {
+    if (!opts.onDelete) return; const p = list[i];
+    if (!(await opts.onDelete(p))) return;
+    list = list.filter((x) => x.id !== p.id); opts.total = Math.max(0, (opts.total || 1) - 1);
+    if (!list.length) { close(); return; }
+    if (i >= list.length) i = list.length - 1;
+    img.src = Media.url(list[i].thumbnail_path); show(0);
+  });
   ui.info.addEventListener('click', () => { showInfo = !showInfo; updateUI(); });
   ui.fav.addEventListener('click', () => {
     const on = Fav.toggle(list[i], opts.album); updateUI(); Fav.updateBadges(true);
     ui.fav.classList.remove('heart-pop'); void ui.fav.offsetWidth; ui.fav.classList.add('heart-pop');
-    if (on) celebrateAt(ui.fav, { elf: false }); toast(on ? 'Added to favourites' : 'Removed from favourites', { ico: 'heart', ms: 1600 });
+    if (on) celebrateAt(ui.fav, { elf: false }); toast(on ? 'Added to favorites' : 'Removed from favorites', { ico: 'heart', ms: 1600 });
   });
   el.addEventListener('mousemove', wake);
   document.addEventListener('keydown', (e) => {
@@ -2266,7 +2338,7 @@ const Downloads = (() => {
       hidePanel(2600);
     } catch (e) {
       try { await streamTarget?.abort?.(); } catch {}
-      if (e?.name === 'AbortError' || ctrl.signal.aborted) { toast('Download cancelled', { ico: 'x' }); hidePanel(); }
+      if (e?.name === 'AbortError' || ctrl.signal.aborted) { toast('Download canceled', { ico: 'x' }); hidePanel(); }
       else { tTitle.textContent = 'Download failed'; tSub.textContent = friendly(e, 'The download was interrupted.'); tBar.classList.remove('indet'); hidePanel(5000); toast(friendly(e, 'The download was interrupted. Please try again.'), { error: true }); }
     } finally { active = null; }
   }
@@ -2883,7 +2955,7 @@ const Film = (() => {
   const webgl = () => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch { return false; } };
   const CAPTIONS = [
     { a: 0.035, b: 0.165, n: '01', t: 'The departure', s: 'Santa takes off from the North Pole. Scroll to follow his sleigh into the night.' },
-    { a: 0.2, b: 0.4, n: '02', t: 'The journey', s: 'Over the mountains and through the snow, towards a little village that’s still awake.' },
+    { a: 0.2, b: 0.4, n: '02', t: 'The journey', s: 'Over the mountains and through the snow, toward a little village that’s still awake.' },
     { a: 0.43, b: 0.6, n: '03', t: 'The village', s: 'Glowing windows, a giant tree and elves waving from the streets below.' },
     { a: 0.63, b: 0.77, n: '04', t: 'Gift delivery', s: 'One very special present, handed down the chimney with a little help.' },
     { a: 0.8, b: 0.9, n: '05', t: 'The magical reveal', s: 'Inside the present: a memory.' },
@@ -3809,7 +3881,7 @@ const Admin = (() => {
         <div class="field" id="upNewWrap" ${sel === '__new' ? '' : 'hidden'}><label for="upNew">New album title</label><input id="upNew" maxlength="160" placeholder="e.g. Christmas Morning 2026"></div>
         <div class="field"><label for="upQuality">Download quality</label><select id="upQuality"><option value="hq" ${pref.exact ? '' : 'selected'}>High quality, 3200 px (recommended)</option><option value="exact" ${pref.exact ? 'selected' : ''}>Exact original files</option></select>
           <small class="hint" id="upQualityHint"></small></div>
-      </div><p class="hint" style="margin:14px 0 0">The album is only used to organise photos here in the Studio. On the website every photo from published albums appears in one continuous feed, newest uploads first.</p></div>
+      </div><p class="hint" style="margin:14px 0 0">The album is only used to organize photos here in the Studio. On the website every photo from published albums appears in one continuous feed, newest uploads first.</p></div>
       <div class="dropzone" id="drop" tabindex="0" role="button" aria-label="Choose photographs to upload">
         <div class="glyph">${icon('upload', 'lg')}</div>
         <h3>Drop photographs here</h3>
@@ -3878,7 +3950,7 @@ const Admin = (() => {
       draw(); pump();
     }
     function mount(q, o) { qEl = q; oEl = o; draw(); }
-    function cancel(it) { if (it.status === 'saving') return; it.cancelled = true; it.xhrs.forEach((x) => x.abort()); if (active(it)) { it.status = 'cancelled'; it.error = 'Cancelled'; } draw(); }
+    function cancel(it) { if (it.status === 'saving') return; it.cancelled = true; it.xhrs.forEach((x) => x.abort()); if (active(it)) { it.status = 'cancelled'; it.error = 'Canceled'; } draw(); }
     function cancelAll() { items.forEach(cancel); }
     function retry(it) { if (it.fatal) return; Object.assign(it, { status: it.entry ? 'ready' : 'queued', progress: it.entry ? 1 : 0, error: '', cancelled: false, xhrs: [] }); draw(); pump(); scheduleCommit(); }
     function pump() {
@@ -3994,7 +4066,7 @@ const Admin = (() => {
       return { blob: b, ext: 'jpg' };
     }
     function stLabel(it) {
-      return { queued: 'Waiting…', processing: 'Preparing previews…', uploading: `Uploading · ${Math.round(it.progress * 100)}% of ${fmtBytes(it.file.size)}`, ready: 'Uploaded · waiting to save', saving: 'Saving to GitHub…', done: `Saved · ${fmtBytes(it.savedSize || it.file.size)}${it.savedSize && it.savedSize < it.file.size ? ` (from ${fmtBytes(it.file.size)})` : ''}`, failed: it.error, cancelled: 'Cancelled' }[it.status];
+      return { queued: 'Waiting…', processing: 'Preparing previews…', uploading: `Uploading · ${Math.round(it.progress * 100)}% of ${fmtBytes(it.file.size)}`, ready: 'Uploaded · waiting to save', saving: 'Saving to GitHub…', done: `Saved · ${fmtBytes(it.savedSize || it.file.size)}${it.savedSize && it.savedSize < it.file.size ? ` (from ${fmtBytes(it.file.size)})` : ''}`, failed: it.error, cancelled: 'Canceled' }[it.status];
     }
     function itemHTML(it) {
       const act = ['queued', 'processing', 'uploading', 'ready'].includes(it.status) ? `<button class="icon-btn" data-cancel="${it.id}" aria-label="Cancel ${esc(it.name)}">${icon('x', 'sm')}</button>`
@@ -4186,7 +4258,18 @@ const Admin = (() => {
     $('#ghOff').addEventListener('click', async () => { if (await confirmBox({ title: 'Disconnect this device?', text: 'This browser forgets the GitHub key. You’ll need to paste a key again to manage the site from here.', ok: 'Disconnect' })) { GH.disconnect(); lock(); } });
   }
 
-  return { route };
+  /* Owner mode: when this browser has the Studio unlocked and a GitHub key, photos can be deleted straight from the website. */
+  const canEdit = () => GH.configured() && GH.hasToken() && unlocked();
+  async function deletePhotos(ids) {
+    if (!canEdit()) return false;
+    try { if (!Store.get()) await Store.load(); } catch (e) { toast(friendly(e, 'Couldn’t reach GitHub. Please try again.'), { error: true }); return false; }
+    const list = M().photos.filter((p) => ids.includes(p.id)); if (!list.length) return false;
+    const many = list.length > 1;
+    if (!(await confirmBox({ title: many ? `Delete ${list.length} photos?` : 'Delete this photo?', text: 'It will be removed from the website for everyone, together with its download file. This can’t be undone.', ok: 'Delete', danger: true }))) return false;
+    return save(many ? `Delete ${list.length} photographs` : 'Delete photograph', { files: fileDeletes(list), mutate: (mf) => { const gone = new Set(list.map((p) => p.id)); mf.photos = mf.photos.filter((x) => !gone.has(x.id)); mf.albums.forEach((al) => { if (gone.has(al.cover_photo_id)) al.cover_photo_id = null; }); if (gone.has(mf.settings.hero_photo_id)) mf.settings.hero_photo_id = null; } }, many ? 'Photos deleted' : 'Photo deleted');
+  }
+  function lock() { sessionStorage.removeItem(UNLOCK_KEY); }
+  return { route, canEdit, deletePhotos, lock };
 })();
 
 /* =========================================================================
