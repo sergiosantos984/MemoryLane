@@ -1104,6 +1104,34 @@ body.admin-mode .overall .bar i{background:var(--gold)}
 .hl-i .ring{flex:none;height:auto;overflow:hidden}
 .hl-i .ring img,.hl-i .ring .all{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
 
+/* ---------- landing: clear "scroll / swipe to start" cue ---------- */
+.f-cue{position:absolute;left:50%;bottom:clamp(34px,7vh,70px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 26px 12px;border:0;border-radius:22px;background:rgba(4,16,28,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ivory-warm);cursor:pointer;text-shadow:0 1px 10px rgba(0,0,0,.7);animation:cueIn 1s var(--ease) .6s both;transition:background .3s}
+.f-cue:hover{background:rgba(4,16,28,.55)}
+.f-cue b{font-weight:500;font-size:clamp(14px,1.3vw,16px);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.f-cue .t-touch,.f-cue .swipe{display:none}
+@media (hover:none),(pointer:coarse){.f-cue .t-touch{display:inline}.f-cue .swipe{display:block}.f-cue .t-desk,.f-cue .mouse{display:none}}
+.cue-ico.mouse{width:28px;height:44px;border:2px solid var(--gold);border-radius:16px;position:relative}
+.cue-ico.mouse i{position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s var(--ease-io) infinite}
+.cue-ico.swipe{width:34px;height:48px;color:var(--gold)}
+.cue-ico.swipe svg{width:100%;height:100%;overflow:visible}
+.cue-ico.swipe .finger{animation:finger 1.8s var(--ease-io) infinite}
+.cue-ico.swipe .trail{stroke-dasharray:24;animation:trail 1.8s var(--ease-io) infinite;opacity:.5}
+.f-cue .chev{display:flex;flex-direction:column;align-items:center;height:22px}
+.f-cue .chev i{width:12px;height:12px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin-top:-6px;opacity:0;animation:chev 1.6s infinite}
+.f-cue .chev i:nth-child(2){animation-delay:.2s}.f-cue .chev i:nth-child(3){animation-delay:.4s}
+@media (hover:none),(pointer:coarse){.f-cue .chev{transform:rotate(180deg)}}
+.f-cue.nudge{animation:cueIn 1s var(--ease) .6s both,cueGlow 2.2s var(--ease-io) infinite}
+@keyframes cueIn{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@keyframes finger{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(-24px);opacity:1}100%{transform:translateY(-24px);opacity:0}}
+@keyframes trail{0%{stroke-dashoffset:24}70%,100%{stroke-dashoffset:0}}
+@keyframes chev{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+@keyframes cueGlow{0%,100%{box-shadow:0 0 0 0 rgba(216,182,108,0)}50%{box-shadow:0 0 0 10px rgba(216,182,108,.22)}}
+.f-skip{opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease),background .3s,border-color .3s}
+.f-skip.in{opacity:1;pointer-events:auto;transform:none}
+@media (max-width:760px){.f-cue{bottom:86px;padding:14px 20px 10px}.f-cue b{font-size:13px;letter-spacing:.1em}.f-skip{right:50%;transform:translate(50%,8px);bottom:22px}.f-skip.in{transform:translate(50%,0)}}
+.f-skip{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -2972,10 +3000,16 @@ const Film = (() => {
           <div class="f-intro" id="fIntro">
             <span class="f-mark">${esc(settings.site_title || 'Memory Lane')}</span>
             <p class="f-tag">${tag}</p>${settings.tagline ? `<p class="f-sub">${esc(settings.tagline)}</p>` : ''}
-            <p class="f-hint">Scroll to begin the journey <i></i></p>
+
           </div>
           ${CAPTIONS.map((c, i) => `<div class="f-cap" data-i="${i}"><span class="n">${c.n}</span><b>${c.t}</b><p>${c.s}</p></div>`).join('')}
           <div class="f-bar" aria-hidden="true"><i id="fBar"></i></div>
+          <button class="f-cue" type="button" id="fCue" aria-label="Start the journey">
+            <span class="cue-ico mouse" aria-hidden="true"><i></i></span>
+            <span class="cue-ico swipe" aria-hidden="true"><svg viewBox="0 0 40 56"><rect x="6" y="2" width="28" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path class="trail" d="M20 40 V16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle class="finger" cx="20" cy="40" r="5.2" fill="currentColor"/></svg></span>
+            <b><span class="t-desk">Scroll down</span><span class="t-touch">Swipe up</span> to start the journey</b>
+            <span class="chev" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
           <button class="f-skip" type="button" id="fSkip">Skip to the photos ${icon('arrow-right', 'sm')}</button>
         </div>
         <div class="f-reveal" id="fReveal" aria-hidden="true">${featured ? `<img alt="" src="${esc(Media.url(featured.preview_path))}">` : ''}</div>
@@ -3331,6 +3365,10 @@ const Film = (() => {
     resize(); addEventListener('resize', resize);
     loading.classList.add('done'); setTimeout(() => loading.remove(), 900);
     // controls
+    const cue = $('#fCue', sec); const skip = $('#fSkip', sec);
+    cue.addEventListener('click', () => { const total = sec.offsetHeight - innerHeight; scrollTo({ top: sec.offsetTop + total * 0.085, behavior: reduceMotion() ? 'auto' : 'smooth' }); });
+    setTimeout(() => skip.classList.add('in'), 3500);
+    setTimeout(() => { if (scrollY - sec.offsetTop < 40) cue.classList.add('nudge'); }, 6000);
     $('#fSkip', sec).addEventListener('click', () => { Sound.whoosh(); const m = $('#memories'); scrollTo({ top: m ? m.offsetTop : sec.offsetTop + sec.offsetHeight, behavior: 'auto' }); });
     // state
     let p = 0, target = 0, last = performance.now(), visible = true, raf = 0, prevBank = 0;
@@ -3449,6 +3487,7 @@ const Film = (() => {
       }
       sp.needsUpdate = true;
       // ---------- UI ----------
+      { const co = 1 - sstep(0.004, 0.02, target); cue.style.opacity = co.toFixed(3); cue.style.visibility = co > 0.02 ? 'visible' : 'hidden'; if (target > 0.004) skip.classList.add('in'); }
       intro.style.opacity = String(1 - sstep(0.005, 0.035, p)); intro.style.transform = `translateY(${-sstep(0, 0.04, p) * 40}px)`;
       caps.forEach((c, ci) => { const C = CAPTIONS[ci]; const o = sstep(C.a, C.a + 0.02, p) * (1 - sstep(C.b - 0.02, C.b, p)); c.style.opacity = o.toFixed(3); c.style.transform = `translateY(${((1 - o) * 16).toFixed(1)}px)`; c.style.visibility = o > 0.01 ? 'visible' : 'hidden'; });
       bar.style.transform = `scaleX(${p.toFixed(4)})`;
