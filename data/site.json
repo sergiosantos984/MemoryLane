@@ -58,7 +58,7 @@
    "event_date": null,
    "visibility": "public",
    "published": true,
-   "cover_photo_id": null,
+   "cover_photo_id": "67722acc-a2e1-4589-acce-8c10191bf432",
    "cover_path": null,
    "display_order": 4,
    "created_at": "2026-12-17T01:56:32.479Z",
@@ -767,6 +767,24 @@
    "height": 3200,
    "created_at": "2026-12-21T15:52:37.786Z",
    "display_order": 27
+  },
+  {
+   "id": "67722acc-a2e1-4589-acce-8c10191bf432",
+   "album_id": "0696e2cb-418d-49c4-b40e-bda573cb920f",
+   "original_path": "media/originals/0696e2cb-418d-49c4-b40e-bda573cb920f/67722acc-a2e1-4589-acce-8c10191bf432.jpg",
+   "preview_path": "media/previews/0696e2cb-418d-49c4-b40e-bda573cb920f/67722acc-a2e1-4589-acce-8c10191bf432.webp",
+   "thumbnail_path": "media/thumbs/0696e2cb-418d-49c4-b40e-bda573cb920f/67722acc-a2e1-4589-acce-8c10191bf432.webp",
+   "original_filename": "IMG_7376.jpg",
+   "display_title": null,
+   "description": null,
+   "mime_type": "image/jpeg",
+   "file_size": 1492225,
+   "preview_size": 336806,
+   "thumb_size": 44620,
+   "width": 2400,
+   "height": 3200,
+   "created_at": "2026-12-21T15:53:50.101Z",
+   "display_order": 31
   }
  ]
 }
