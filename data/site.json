@@ -749,6 +749,24 @@
    "height": 3200,
    "created_at": "2026-12-17T02:21:55.652Z",
    "display_order": 34
+  },
+  {
+   "id": "9435579c-ba2f-4f4a-8586-6063ea2dce1d",
+   "album_id": "70a71863-4191-4079-a16e-86e19dcbc72b",
+   "original_path": "media/originals/70a71863-4191-4079-a16e-86e19dcbc72b/9435579c-ba2f-4f4a-8586-6063ea2dce1d.jpg",
+   "preview_path": "media/previews/70a71863-4191-4079-a16e-86e19dcbc72b/9435579c-ba2f-4f4a-8586-6063ea2dce1d.webp",
+   "thumbnail_path": "media/thumbs/70a71863-4191-4079-a16e-86e19dcbc72b/9435579c-ba2f-4f4a-8586-6063ea2dce1d.webp",
+   "original_filename": "IMG_7242.jpg",
+   "display_title": null,
+   "description": null,
+   "mime_type": "image/jpeg",
+   "file_size": 1476450,
+   "preview_size": 380334,
+   "thumb_size": 44676,
+   "width": 2400,
+   "height": 3200,
+   "created_at": "2026-12-21T15:52:37.786Z",
+   "display_order": 27
   }
  ]
 }
